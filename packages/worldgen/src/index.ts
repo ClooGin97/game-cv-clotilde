@@ -5,7 +5,7 @@ import { projectsModule } from "./modules/projects.ts";
 import { skillsModule } from "./modules/skills.ts";
 import { awardsModule } from "./modules/awards.ts";
 import type { ModuleContext, NpcModule } from "./modules/types.ts";
-import { layoutStops, type Stop } from "./layout.ts";
+import { layoutStops, STOP_TILE_BASE, type Stop } from "./layout.ts";
 import { createRandom } from "./random.ts";
 
 export type { ModuleContext, NpcModule } from "./modules/types.ts";
@@ -35,11 +35,12 @@ export function generateWorld(cv: CV): World {
   const ctx: ModuleContext = { cv, firstName, random };
 
   const stops: Stop[] = modules
-    .map((mod) => ({
+    .map((mod, i) => ({
       id: `area-${mod.section}`,
       label: mod.areaLabel,
       theme: mod.theme,
       section: mod.section,
+      tile: STOP_TILE_BASE + i,
       npcs: mod.build(ctx),
     }))
     .filter((stop) => stop.npcs.length > 0);

@@ -15,15 +15,22 @@ const TILE = {
   EMPTY: 0,
   OUTSIDE: 1,
   RAIL: 2,
-  /** Each stop gets STOP_BASE + its index, so stops render as distinct tiles. */
-  STOP_BASE: 10,
 } as const;
+
+/**
+ * Ground tile ids for stops start here, one per registered module. Keyed off the
+ * module list rather than the stops a given CV happens to produce, so a theme always
+ * renders as the same tile id and the art pack can map ids to tilesets.
+ */
+export const STOP_TILE_BASE = 10;
 
 export interface Stop {
   id: string;
   label: string;
   theme: string;
   section: CVSection;
+  /** Ground tile id for this stop. Stable per theme — see STOP_TILE_BASE. */
+  tile: number;
   npcs: NPC[];
 }
 
@@ -56,7 +63,7 @@ export function layoutStops(stops: Stop[], random: () => number): Layout {
 
   const ground = grid(width, height, (px, py) => {
     const stopIndex = bounds.findIndex((r) => inRect(px, py, r));
-    if (stopIndex >= 0) return TILE.STOP_BASE + stopIndex;
+    if (stopIndex >= 0) return stops[stopIndex].tile;
     if (rails.some((r) => inRect(px, py, r))) return TILE.RAIL;
     return TILE.OUTSIDE;
   });
@@ -87,7 +94,7 @@ export function layoutStops(stops: Stop[], random: () => number): Layout {
 function emptyLayout(): Layout {
   const width = MARGIN * 2 + STOP_WIDTH;
   const height = MARGIN * 2 + STOP_HEIGHT;
-  const ground = grid(width, height, () => TILE.STOP_BASE);
+  const ground = grid(width, height, () => STOP_TILE_BASE);
   const collision = grid(width, height, () => false);
   const decoration = grid(width, height, () => TILE.EMPTY);
   return {

@@ -81,6 +81,17 @@ test("gives a stop only to sections that produced NPCs", () => {
   assert.ok(world.npcs.every((npc) => npc.source.section === "education" || npc.source.section === "skills"));
 });
 
+test("gives a section the same ground tile id whichever other sections exist", () => {
+  const full = groundTilesBySection(generateWorld(sampleCv));
+  const sparse = groundTilesBySection(generateWorld({ ...sampleCv, education: [], projects: [] }));
+
+  assert.ok(sparse.size > 0, "the sparse CV produced no stops to compare");
+  for (const [section, tile] of sparse) {
+    assert.equal(typeof tile, "number", `${section} has a non-numeric ground tile id`);
+    assert.equal(tile, full.get(section), `${section} changed tile id when other sections dropped out`);
+  }
+});
+
 test("still produces a walkable world for a CV with nothing in it", () => {
   const world = generateWorld({ ...sampleCv, education: [], experience: [], projects: [], skills: [], awards: [] });
 
@@ -124,6 +135,16 @@ function floodFill(world: ReturnType<typeof generateWorld>): (x: number, y: numb
   }
 
   return (x, y) => seen[y]?.[x] === true;
+}
+
+/** The ground tile id each stop is painted with, keyed by CV section. */
+function groundTilesBySection(world: ReturnType<typeof generateWorld>): Map<string, number> {
+  const ground = world.map.layers.find((layer) => layer.name === "ground");
+  assert.ok(ground, "world has no ground layer");
+
+  return new Map(
+    world.map.areas.map((area) => [area.section ?? area.id, ground.data[area.bounds.y][area.bounds.x]]),
+  );
 }
 
 function entryIds(cv: CV, section: string): Set<string> {
