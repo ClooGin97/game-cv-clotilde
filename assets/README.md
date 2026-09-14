@@ -20,6 +20,18 @@ sits at `(n % 12, floor(n / 12))` with no margin or spacing. (`tilemap.png` is t
 **[`tiny-dungeon/frame-index.png`](tiny-dungeon/frame-index.png) shows every frame with its
 number on it** — read new frame numbers off that image.
 
+## Where this lands in a build
+
+`game-cv build` copies this whole directory to **`art/`** in the output, not `assets/` — a
+bundler puts its own output in `assets/` and the two would merge. Paths inside
+`asset-pack.json` are relative to the pack itself, so the engine needs exactly one URL:
+
+```js
+const pack = await fetch("art/asset-pack.json").then((r) => r.json());
+// pack.tilesets["tiny-dungeon"].image -> "tiny-dungeon/Tilemap/tilemap_packed.png"
+// so the sheet is at  art/tiny-dungeon/Tilemap/tilemap_packed.png
+```
+
 ## Tileset keys
 
 | key | image |
