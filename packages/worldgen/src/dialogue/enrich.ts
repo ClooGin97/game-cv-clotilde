@@ -22,10 +22,7 @@ const DialogueOut = z.object({
     .array(
       z.object({
         label: z.string().describe("What the player asks, as a short question. 3–7 words."),
-        lines: z
-          .union([z.array(z.string()), z.string()])
-          .transform((v) => (typeof v === "string" ? [v] : v))
-          .describe("An array of 1–3 replies shown one after another. Each 1–3 sentences."),
+        lines: z.array(z.string()).describe("An array of 1–3 replies shown one after another. Each 1–3 sentences."),
       }),
     )
     .describe("3 to 5 distinct topics. Every fact must come from the entry."),
@@ -131,7 +128,22 @@ async function writeWithModel(client: Anthropic, npc: NPC, entry: unknown, cv: C
   if (response.stop_reason === "refusal") throw new Error("model refused");
   const call = response.content.find((b) => b.type === "tool_use");
   if (!call) throw new Error("no tool call");
-  return DialogueOut.parse(call.input);
+  return DialogueOut.parse(normalizeLines(call.input));
+}
+
+/** The model occasionally returns a topic's lines as one string; wrap it so validation passes. */
+function normalizeLines(input: unknown): unknown {
+  if (!input || typeof input !== "object") return input;
+  const o = input as { topics?: unknown };
+  if (!Array.isArray(o.topics)) return input;
+  return {
+    ...o,
+    topics: o.topics.map((t) =>
+      t && typeof t === "object" && typeof (t as { lines?: unknown }).lines === "string"
+        ? { ...(t as object), lines: [(t as { lines: string }).lines] }
+        : t,
+    ),
+  };
 }
 
 function findEntry(cv: CV, npc: NPC): unknown {

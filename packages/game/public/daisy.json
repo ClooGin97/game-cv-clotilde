@@ -8649,11 +8649,27 @@
           {
             "id": "intro",
             "speaker": "Daisy on P1673: A free function linear algebra…",
-            "text": "Hi! I'm Daisy. I wrote P1673: A free function linear algebra interface based on the BLAS [C++26] for ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee).",
+            "text": "Oh, hello! You've caught me deep in the weeds of P1673 - a proposal for free functions that give you linear algebra built on top of the BLAS. It's headed for C++26, if the committee gods are willing.",
             "choices": [
               {
-                "text": "Where can I read it?",
+                "text": "What is P1673 about?",
                 "next": "t0-0-0"
+              },
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-0-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-0-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-0-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-0-0"
               },
               {
                 "text": "Just passing through.",
@@ -8664,18 +8680,1602 @@
           {
             "id": "t0-0-0",
             "speaker": "Daisy on P1673: A free function linear algebra…",
-            "text": "It's at https://wg21.link/p1673.",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-0-1"
+          },
+          {
+            "id": "t0-0-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
             "next": "hub-1"
+          },
+          {
+            "id": "t1-0-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-0-1"
+          },
+          {
+            "id": "t1-0-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-2"
+          },
+          {
+            "id": "t2-0-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-0-1"
+          },
+          {
+            "id": "t2-0-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-4"
+          },
+          {
+            "id": "t3-0-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-0-1"
+          },
+          {
+            "id": "t3-0-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-8"
+          },
+          {
+            "id": "t4-0-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-0-1"
+          },
+          {
+            "id": "t4-0-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-16"
           },
           {
             "id": "hub-1",
             "speaker": "Daisy on P1673: A free function linear algebra…",
-            "text": "That's about everything from my time here. Good luck out there!"
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-1-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-1-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-1-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-1-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-1-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-1-1"
+          },
+          {
+            "id": "t1-1-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-3"
+          },
+          {
+            "id": "t2-1-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-1-1"
+          },
+          {
+            "id": "t2-1-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-5"
+          },
+          {
+            "id": "t3-1-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-1-1"
+          },
+          {
+            "id": "t3-1-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-9"
+          },
+          {
+            "id": "t4-1-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-1-1"
+          },
+          {
+            "id": "t4-1-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-17"
+          },
+          {
+            "id": "hub-2",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-2-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-2-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-2-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-2-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-2-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-2-1"
+          },
+          {
+            "id": "t0-2-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-3"
+          },
+          {
+            "id": "t2-2-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-2-1"
+          },
+          {
+            "id": "t2-2-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-6"
+          },
+          {
+            "id": "t3-2-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-2-1"
+          },
+          {
+            "id": "t3-2-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-10"
+          },
+          {
+            "id": "t4-2-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-2-1"
+          },
+          {
+            "id": "t4-2-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-18"
+          },
+          {
+            "id": "hub-3",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What's the goal here?",
+                "next": "t2-3-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-3-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-3-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t2-3-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-3-1"
+          },
+          {
+            "id": "t2-3-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-3-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-3-1"
+          },
+          {
+            "id": "t3-3-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-11"
+          },
+          {
+            "id": "t4-3-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-3-1"
+          },
+          {
+            "id": "t4-3-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-19"
+          },
+          {
+            "id": "hub-4",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-4-0"
+              },
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-4-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-4-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-4-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-4-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-4-1"
+          },
+          {
+            "id": "t0-4-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-5"
+          },
+          {
+            "id": "t1-4-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-4-1"
+          },
+          {
+            "id": "t1-4-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-6"
+          },
+          {
+            "id": "t3-4-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-4-1"
+          },
+          {
+            "id": "t3-4-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-12"
+          },
+          {
+            "id": "t4-4-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-4-1"
+          },
+          {
+            "id": "t4-4-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-20"
+          },
+          {
+            "id": "hub-5",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-5-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-5-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-5-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-5-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-5-1"
+          },
+          {
+            "id": "t1-5-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-5-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-5-1"
+          },
+          {
+            "id": "t3-5-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-13"
+          },
+          {
+            "id": "t4-5-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-5-1"
+          },
+          {
+            "id": "t4-5-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-21"
+          },
+          {
+            "id": "hub-6",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-6-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-6-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-6-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-6-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-6-1"
+          },
+          {
+            "id": "t0-6-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-6-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-6-1"
+          },
+          {
+            "id": "t3-6-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-14"
+          },
+          {
+            "id": "t4-6-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-6-1"
+          },
+          {
+            "id": "t4-6-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-22"
+          },
+          {
+            "id": "hub-7",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-7-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-7-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t3-7-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-7-1"
+          },
+          {
+            "id": "t3-7-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-15"
+          },
+          {
+            "id": "t4-7-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-7-1"
+          },
+          {
+            "id": "t4-7-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-23"
+          },
+          {
+            "id": "hub-8",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-8-0"
+              },
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-8-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-8-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-8-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-8-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-8-1"
+          },
+          {
+            "id": "t0-8-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-9"
+          },
+          {
+            "id": "t1-8-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-8-1"
+          },
+          {
+            "id": "t1-8-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-10"
+          },
+          {
+            "id": "t2-8-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-8-1"
+          },
+          {
+            "id": "t2-8-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-12"
+          },
+          {
+            "id": "t4-8-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-8-1"
+          },
+          {
+            "id": "t4-8-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-24"
+          },
+          {
+            "id": "hub-9",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-9-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-9-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-9-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-9-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-9-1"
+          },
+          {
+            "id": "t1-9-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-11"
+          },
+          {
+            "id": "t2-9-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-9-1"
+          },
+          {
+            "id": "t2-9-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-13"
+          },
+          {
+            "id": "t4-9-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-9-1"
+          },
+          {
+            "id": "t4-9-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-25"
+          },
+          {
+            "id": "hub-10",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-10-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-10-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-10-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-10-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-10-1"
+          },
+          {
+            "id": "t0-10-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-11"
+          },
+          {
+            "id": "t2-10-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-10-1"
+          },
+          {
+            "id": "t2-10-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-14"
+          },
+          {
+            "id": "t4-10-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-10-1"
+          },
+          {
+            "id": "t4-10-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-26"
+          },
+          {
+            "id": "hub-11",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What's the goal here?",
+                "next": "t2-11-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-11-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t2-11-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-11-1"
+          },
+          {
+            "id": "t2-11-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-15"
+          },
+          {
+            "id": "t4-11-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-11-1"
+          },
+          {
+            "id": "t4-11-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-27"
+          },
+          {
+            "id": "hub-12",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-12-0"
+              },
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-12-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-12-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-12-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-12-1"
+          },
+          {
+            "id": "t0-12-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-13"
+          },
+          {
+            "id": "t1-12-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-12-1"
+          },
+          {
+            "id": "t1-12-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-14"
+          },
+          {
+            "id": "t4-12-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-12-1"
+          },
+          {
+            "id": "t4-12-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-28"
+          },
+          {
+            "id": "hub-13",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-13-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-13-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-13-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-13-1"
+          },
+          {
+            "id": "t1-13-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-15"
+          },
+          {
+            "id": "t4-13-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-13-1"
+          },
+          {
+            "id": "t4-13-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-29"
+          },
+          {
+            "id": "hub-14",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-14-0"
+              },
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-14-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-14-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-14-1"
+          },
+          {
+            "id": "t0-14-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-15"
+          },
+          {
+            "id": "t4-14-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-14-1"
+          },
+          {
+            "id": "t4-14-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-30"
+          },
+          {
+            "id": "hub-15",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Anything else you want to know?",
+            "choices": [
+              {
+                "text": "Can I see the actual proposal?",
+                "next": "t4-15-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t4-15-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Of course - it's public. You can find it at wg21.link/p1673.",
+            "next": "t4-15-1"
+          },
+          {
+            "id": "t4-15-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Fair warning: it reads like a committee paper, because it is one.",
+            "next": "hub-31"
+          },
+          {
+            "id": "hub-16",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-16-0"
+              },
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-16-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-16-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-16-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-16-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-16-1"
+          },
+          {
+            "id": "t0-16-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-17"
+          },
+          {
+            "id": "t1-16-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-16-1"
+          },
+          {
+            "id": "t1-16-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-18"
+          },
+          {
+            "id": "t2-16-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-16-1"
+          },
+          {
+            "id": "t2-16-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-20"
+          },
+          {
+            "id": "t3-16-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-16-1"
+          },
+          {
+            "id": "t3-16-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-24"
+          },
+          {
+            "id": "hub-17",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-17-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-17-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-17-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-17-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-17-1"
+          },
+          {
+            "id": "t1-17-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-19"
+          },
+          {
+            "id": "t2-17-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-17-1"
+          },
+          {
+            "id": "t2-17-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-21"
+          },
+          {
+            "id": "t3-17-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-17-1"
+          },
+          {
+            "id": "t3-17-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-25"
+          },
+          {
+            "id": "hub-18",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-18-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-18-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-18-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-18-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-18-1"
+          },
+          {
+            "id": "t0-18-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-19"
+          },
+          {
+            "id": "t2-18-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-18-1"
+          },
+          {
+            "id": "t2-18-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-22"
+          },
+          {
+            "id": "t3-18-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-18-1"
+          },
+          {
+            "id": "t3-18-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-26"
+          },
+          {
+            "id": "hub-19",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What's the goal here?",
+                "next": "t2-19-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-19-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t2-19-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-19-1"
+          },
+          {
+            "id": "t2-19-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-23"
+          },
+          {
+            "id": "t3-19-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-19-1"
+          },
+          {
+            "id": "t3-19-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-27"
+          },
+          {
+            "id": "hub-20",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-20-0"
+              },
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-20-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-20-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-20-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-20-1"
+          },
+          {
+            "id": "t0-20-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-21"
+          },
+          {
+            "id": "t1-20-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-20-1"
+          },
+          {
+            "id": "t1-20-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-22"
+          },
+          {
+            "id": "t3-20-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-20-1"
+          },
+          {
+            "id": "t3-20-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-28"
+          },
+          {
+            "id": "hub-21",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-21-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-21-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-21-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-21-1"
+          },
+          {
+            "id": "t1-21-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-23"
+          },
+          {
+            "id": "t3-21-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-21-1"
+          },
+          {
+            "id": "t3-21-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-29"
+          },
+          {
+            "id": "hub-22",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-22-0"
+              },
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-22-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-22-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-22-1"
+          },
+          {
+            "id": "t0-22-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-23"
+          },
+          {
+            "id": "t3-22-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-22-1"
+          },
+          {
+            "id": "t3-22-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-30"
+          },
+          {
+            "id": "hub-23",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Anything else you want to know?",
+            "choices": [
+              {
+                "text": "Is this connected to your other standards work?",
+                "next": "t3-23-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t3-23-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+            "next": "t3-23-1"
+          },
+          {
+            "id": "t3-23-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "This one's specifically about linear algebra, though - a nice focused slice of the larger effort.",
+            "next": "hub-31"
+          },
+          {
+            "id": "hub-24",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-24-0"
+              },
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-24-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-24-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-24-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-24-1"
+          },
+          {
+            "id": "t0-24-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-25"
+          },
+          {
+            "id": "t1-24-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-24-1"
+          },
+          {
+            "id": "t1-24-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-26"
+          },
+          {
+            "id": "t2-24-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-24-1"
+          },
+          {
+            "id": "t2-24-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-28"
+          },
+          {
+            "id": "hub-25",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-25-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-25-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-25-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-25-1"
+          },
+          {
+            "id": "t1-25-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-27"
+          },
+          {
+            "id": "t2-25-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-25-1"
+          },
+          {
+            "id": "t2-25-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-29"
+          },
+          {
+            "id": "hub-26",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-26-0"
+              },
+              {
+                "text": "What's the goal here?",
+                "next": "t2-26-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-26-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-26-1"
+          },
+          {
+            "id": "t0-26-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-27"
+          },
+          {
+            "id": "t2-26-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-26-1"
+          },
+          {
+            "id": "t2-26-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-30"
+          },
+          {
+            "id": "hub-27",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Anything else you want to know?",
+            "choices": [
+              {
+                "text": "What's the goal here?",
+                "next": "t2-27-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t2-27-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "To get this into C++26. That's the target on the horizon.",
+            "next": "t2-27-1"
+          },
+          {
+            "id": "t2-27-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast.",
+            "next": "hub-31"
+          },
+          {
+            "id": "hub-28",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-28-0"
+              },
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-28-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-28-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-28-1"
+          },
+          {
+            "id": "t0-28-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-29"
+          },
+          {
+            "id": "t1-28-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-28-1"
+          },
+          {
+            "id": "t1-28-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-30"
+          },
+          {
+            "id": "hub-29",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Anything else you want to know?",
+            "choices": [
+              {
+                "text": "Where does this proposal live?",
+                "next": "t1-29-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-29-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+            "next": "t1-29-1"
+          },
+          {
+            "id": "t1-29-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard.",
+            "next": "hub-31"
+          },
+          {
+            "id": "hub-30",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "Anything else you want to know?",
+            "choices": [
+              {
+                "text": "What is P1673 about?",
+                "next": "t0-30-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-30-0",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "It's a free function interface for linear algebra, based on the BLAS.",
+            "next": "t0-30-1"
+          },
+          {
+            "id": "t0-30-1",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured.",
+            "next": "hub-31"
+          },
+          {
+            "id": "hub-31",
+            "speaker": "Daisy on P1673: A free function linear algebra…",
+            "text": "That's about everything from my time here. Back to the paper trail - mind the BLAS fumes on your way out."
           },
           {
             "id": "bye",
             "speaker": "Daisy on P1673: A free function linear algebra…",
-            "text": "Good luck out there!"
+            "text": "Back to the paper trail - mind the BLAS fumes on your way out."
           }
         ]
       },
@@ -8699,11 +10299,23 @@
           {
             "id": "intro",
             "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
-            "text": "Hi! I'm Daisy. I wrote P2530: Hazard Pointers for C++26 [C++26] for ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee).",
+            "text": "Oh, hello! I'm knee-deep in wording for P2530 right now — hazard pointers, heading for C++26. Concurrent memory reclamation without a garbage collector, standardized. It's a fun kind of headache.",
             "choices": [
               {
-                "text": "Where can I read it?",
+                "text": "What is P2530 about?",
                 "next": "t0-0-0"
+              },
+              {
+                "text": "Where is this being proposed?",
+                "next": "t1-0-0"
+              },
+              {
+                "text": "Is this related to your other work?",
+                "next": "t2-0-0"
+              },
+              {
+                "text": "What's it like working on committee papers?",
+                "next": "t3-0-0"
               },
               {
                 "text": "Just passing through.",
@@ -8714,18 +10326,710 @@
           {
             "id": "t0-0-0",
             "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
-            "text": "It's at https://wg21.link/p2530.",
+            "text": "It's a proposal for hazard pointers, aimed at C++26.",
+            "next": "t0-0-1"
+          },
+          {
+            "id": "t0-0-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+            "next": "t0-0-2"
+          },
+          {
+            "id": "t0-0-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's one of the trickier corners of lock-free programming.",
             "next": "hub-1"
+          },
+          {
+            "id": "t1-0-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+            "next": "t1-0-1"
+          },
+          {
+            "id": "t1-0-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full.",
+            "next": "hub-2"
+          },
+          {
+            "id": "t2-0-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+            "next": "t2-0-1"
+          },
+          {
+            "id": "t2-0-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation.",
+            "next": "hub-4"
+          },
+          {
+            "id": "t3-0-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+            "next": "t3-0-1"
+          },
+          {
+            "id": "t3-0-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "But when it lands in the standard, it's there for good — that's a strange kind of permanence.",
+            "next": "hub-8"
           },
           {
             "id": "hub-1",
             "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
-            "text": "That's about everything from my time here. Good luck out there!"
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "Where is this being proposed?",
+                "next": "t1-1-0"
+              },
+              {
+                "text": "Is this related to your other work?",
+                "next": "t2-1-0"
+              },
+              {
+                "text": "What's it like working on committee papers?",
+                "next": "t3-1-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-1-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+            "next": "t1-1-1"
+          },
+          {
+            "id": "t1-1-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full.",
+            "next": "hub-3"
+          },
+          {
+            "id": "t2-1-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+            "next": "t2-1-1"
+          },
+          {
+            "id": "t2-1-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation.",
+            "next": "hub-5"
+          },
+          {
+            "id": "t3-1-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+            "next": "t3-1-1"
+          },
+          {
+            "id": "t3-1-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "But when it lands in the standard, it's there for good — that's a strange kind of permanence.",
+            "next": "hub-9"
+          },
+          {
+            "id": "hub-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is P2530 about?",
+                "next": "t0-2-0"
+              },
+              {
+                "text": "Is this related to your other work?",
+                "next": "t2-2-0"
+              },
+              {
+                "text": "What's it like working on committee papers?",
+                "next": "t3-2-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-2-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's a proposal for hazard pointers, aimed at C++26.",
+            "next": "t0-2-1"
+          },
+          {
+            "id": "t0-2-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+            "next": "t0-2-2"
+          },
+          {
+            "id": "t0-2-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's one of the trickier corners of lock-free programming.",
+            "next": "hub-3"
+          },
+          {
+            "id": "t2-2-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+            "next": "t2-2-1"
+          },
+          {
+            "id": "t2-2-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation.",
+            "next": "hub-6"
+          },
+          {
+            "id": "t3-2-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+            "next": "t3-2-1"
+          },
+          {
+            "id": "t3-2-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "But when it lands in the standard, it's there for good — that's a strange kind of permanence.",
+            "next": "hub-10"
+          },
+          {
+            "id": "hub-3",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "Is this related to your other work?",
+                "next": "t2-3-0"
+              },
+              {
+                "text": "What's it like working on committee papers?",
+                "next": "t3-3-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t2-3-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+            "next": "t2-3-1"
+          },
+          {
+            "id": "t2-3-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-3-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+            "next": "t3-3-1"
+          },
+          {
+            "id": "t3-3-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "But when it lands in the standard, it's there for good — that's a strange kind of permanence.",
+            "next": "hub-11"
+          },
+          {
+            "id": "hub-4",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is P2530 about?",
+                "next": "t0-4-0"
+              },
+              {
+                "text": "Where is this being proposed?",
+                "next": "t1-4-0"
+              },
+              {
+                "text": "What's it like working on committee papers?",
+                "next": "t3-4-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-4-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's a proposal for hazard pointers, aimed at C++26.",
+            "next": "t0-4-1"
+          },
+          {
+            "id": "t0-4-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+            "next": "t0-4-2"
+          },
+          {
+            "id": "t0-4-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's one of the trickier corners of lock-free programming.",
+            "next": "hub-5"
+          },
+          {
+            "id": "t1-4-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+            "next": "t1-4-1"
+          },
+          {
+            "id": "t1-4-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full.",
+            "next": "hub-6"
+          },
+          {
+            "id": "t3-4-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+            "next": "t3-4-1"
+          },
+          {
+            "id": "t3-4-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "But when it lands in the standard, it's there for good — that's a strange kind of permanence.",
+            "next": "hub-12"
+          },
+          {
+            "id": "hub-5",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "Where is this being proposed?",
+                "next": "t1-5-0"
+              },
+              {
+                "text": "What's it like working on committee papers?",
+                "next": "t3-5-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-5-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+            "next": "t1-5-1"
+          },
+          {
+            "id": "t1-5-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-5-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+            "next": "t3-5-1"
+          },
+          {
+            "id": "t3-5-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "But when it lands in the standard, it's there for good — that's a strange kind of permanence.",
+            "next": "hub-13"
+          },
+          {
+            "id": "hub-6",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P2530 about?",
+                "next": "t0-6-0"
+              },
+              {
+                "text": "What's it like working on committee papers?",
+                "next": "t3-6-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-6-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's a proposal for hazard pointers, aimed at C++26.",
+            "next": "t0-6-1"
+          },
+          {
+            "id": "t0-6-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+            "next": "t0-6-2"
+          },
+          {
+            "id": "t0-6-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's one of the trickier corners of lock-free programming.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-6-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+            "next": "t3-6-1"
+          },
+          {
+            "id": "t3-6-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "But when it lands in the standard, it's there for good — that's a strange kind of permanence.",
+            "next": "hub-14"
+          },
+          {
+            "id": "hub-7",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What's it like working on committee papers?",
+                "next": "t3-7-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t3-7-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+            "next": "t3-7-1"
+          },
+          {
+            "id": "t3-7-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "But when it lands in the standard, it's there for good — that's a strange kind of permanence.",
+            "next": "hub-15"
+          },
+          {
+            "id": "hub-8",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is P2530 about?",
+                "next": "t0-8-0"
+              },
+              {
+                "text": "Where is this being proposed?",
+                "next": "t1-8-0"
+              },
+              {
+                "text": "Is this related to your other work?",
+                "next": "t2-8-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-8-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's a proposal for hazard pointers, aimed at C++26.",
+            "next": "t0-8-1"
+          },
+          {
+            "id": "t0-8-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+            "next": "t0-8-2"
+          },
+          {
+            "id": "t0-8-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's one of the trickier corners of lock-free programming.",
+            "next": "hub-9"
+          },
+          {
+            "id": "t1-8-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+            "next": "t1-8-1"
+          },
+          {
+            "id": "t1-8-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full.",
+            "next": "hub-10"
+          },
+          {
+            "id": "t2-8-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+            "next": "t2-8-1"
+          },
+          {
+            "id": "t2-8-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation.",
+            "next": "hub-12"
+          },
+          {
+            "id": "hub-9",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "Where is this being proposed?",
+                "next": "t1-9-0"
+              },
+              {
+                "text": "Is this related to your other work?",
+                "next": "t2-9-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-9-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+            "next": "t1-9-1"
+          },
+          {
+            "id": "t1-9-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full.",
+            "next": "hub-11"
+          },
+          {
+            "id": "t2-9-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+            "next": "t2-9-1"
+          },
+          {
+            "id": "t2-9-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation.",
+            "next": "hub-13"
+          },
+          {
+            "id": "hub-10",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P2530 about?",
+                "next": "t0-10-0"
+              },
+              {
+                "text": "Is this related to your other work?",
+                "next": "t2-10-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-10-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's a proposal for hazard pointers, aimed at C++26.",
+            "next": "t0-10-1"
+          },
+          {
+            "id": "t0-10-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+            "next": "t0-10-2"
+          },
+          {
+            "id": "t0-10-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's one of the trickier corners of lock-free programming.",
+            "next": "hub-11"
+          },
+          {
+            "id": "t2-10-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+            "next": "t2-10-1"
+          },
+          {
+            "id": "t2-10-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation.",
+            "next": "hub-14"
+          },
+          {
+            "id": "hub-11",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "Is this related to your other work?",
+                "next": "t2-11-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t2-11-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+            "next": "t2-11-1"
+          },
+          {
+            "id": "t2-11-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation.",
+            "next": "hub-15"
+          },
+          {
+            "id": "hub-12",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is P2530 about?",
+                "next": "t0-12-0"
+              },
+              {
+                "text": "Where is this being proposed?",
+                "next": "t1-12-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-12-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's a proposal for hazard pointers, aimed at C++26.",
+            "next": "t0-12-1"
+          },
+          {
+            "id": "t0-12-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+            "next": "t0-12-2"
+          },
+          {
+            "id": "t0-12-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's one of the trickier corners of lock-free programming.",
+            "next": "hub-13"
+          },
+          {
+            "id": "t1-12-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+            "next": "t1-12-1"
+          },
+          {
+            "id": "t1-12-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full.",
+            "next": "hub-14"
+          },
+          {
+            "id": "hub-13",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "Where is this being proposed?",
+                "next": "t1-13-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-13-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+            "next": "t1-13-1"
+          },
+          {
+            "id": "t1-13-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full.",
+            "next": "hub-15"
+          },
+          {
+            "id": "hub-14",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What is P2530 about?",
+                "next": "t0-14-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-14-0",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's a proposal for hazard pointers, aimed at C++26.",
+            "next": "t0-14-1"
+          },
+          {
+            "id": "t0-14-1",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+            "next": "t0-14-2"
+          },
+          {
+            "id": "t0-14-2",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "It's one of the trickier corners of lock-free programming.",
+            "next": "hub-15"
+          },
+          {
+            "id": "hub-15",
+            "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
+            "text": "That's about everything from my time here. Back to the wording — mind the data race on your way out."
           },
           {
             "id": "bye",
             "speaker": "Daisy on P2530: Hazard Pointers for C++26 [C++26]",
-            "text": "Good luck out there!"
+            "text": "Back to the wording — mind the data race on your way out."
           }
         ]
       },
@@ -8749,11 +11053,23 @@
           {
             "id": "intro",
             "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
-            "text": "Hi! I'm Daisy. I wrote P2545: Read-Copy Update (RCU) [C++26] for ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee).",
+            "text": "Ah, welcome — I'm knee-deep in P2545 at the moment, the Read-Copy Update proposal for the C++ committee. RCU's a synchronization technique, and my job here is arguing it deserves a standard home in C++26.",
             "choices": [
               {
-                "text": "Where can I read it?",
+                "text": "What is this paper about?",
                 "next": "t0-0-0"
+              },
+              {
+                "text": "What's RCU, roughly?",
+                "next": "t1-0-0"
+              },
+              {
+                "text": "Where does this get decided?",
+                "next": "t2-0-0"
+              },
+              {
+                "text": "Anything related I should know?",
+                "next": "t3-0-0"
               },
               {
                 "text": "Just passing through.",
@@ -8764,18 +11080,662 @@
           {
             "id": "t0-0-0",
             "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
-            "text": "It's at https://wg21.link/p2545.",
+            "text": "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+            "next": "t0-0-1"
+          },
+          {
+            "id": "t0-0-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "The goal is to bring RCU into C++26 as a standard facility.",
             "next": "hub-1"
+          },
+          {
+            "id": "t1-0-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+            "next": "t1-0-1"
+          },
+          {
+            "id": "t1-0-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own.",
+            "next": "hub-2"
+          },
+          {
+            "id": "t2-0-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+            "next": "t2-0-1"
+          },
+          {
+            "id": "t2-0-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording.",
+            "next": "hub-4"
+          },
+          {
+            "id": "t3-0-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+            "next": "t3-0-1"
+          },
+          {
+            "id": "t3-0-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Similar spirit: safe memory reclamation without making everyone's life miserable.",
+            "next": "hub-8"
           },
           {
             "id": "hub-1",
             "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
-            "text": "That's about everything from my time here. Good luck out there!"
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What's RCU, roughly?",
+                "next": "t1-1-0"
+              },
+              {
+                "text": "Where does this get decided?",
+                "next": "t2-1-0"
+              },
+              {
+                "text": "Anything related I should know?",
+                "next": "t3-1-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-1-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+            "next": "t1-1-1"
+          },
+          {
+            "id": "t1-1-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own.",
+            "next": "hub-3"
+          },
+          {
+            "id": "t2-1-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+            "next": "t2-1-1"
+          },
+          {
+            "id": "t2-1-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording.",
+            "next": "hub-5"
+          },
+          {
+            "id": "t3-1-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+            "next": "t3-1-1"
+          },
+          {
+            "id": "t3-1-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Similar spirit: safe memory reclamation without making everyone's life miserable.",
+            "next": "hub-9"
+          },
+          {
+            "id": "hub-2",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is this paper about?",
+                "next": "t0-2-0"
+              },
+              {
+                "text": "Where does this get decided?",
+                "next": "t2-2-0"
+              },
+              {
+                "text": "Anything related I should know?",
+                "next": "t3-2-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-2-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+            "next": "t0-2-1"
+          },
+          {
+            "id": "t0-2-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "The goal is to bring RCU into C++26 as a standard facility.",
+            "next": "hub-3"
+          },
+          {
+            "id": "t2-2-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+            "next": "t2-2-1"
+          },
+          {
+            "id": "t2-2-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording.",
+            "next": "hub-6"
+          },
+          {
+            "id": "t3-2-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+            "next": "t3-2-1"
+          },
+          {
+            "id": "t3-2-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Similar spirit: safe memory reclamation without making everyone's life miserable.",
+            "next": "hub-10"
+          },
+          {
+            "id": "hub-3",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "Where does this get decided?",
+                "next": "t2-3-0"
+              },
+              {
+                "text": "Anything related I should know?",
+                "next": "t3-3-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t2-3-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+            "next": "t2-3-1"
+          },
+          {
+            "id": "t2-3-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-3-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+            "next": "t3-3-1"
+          },
+          {
+            "id": "t3-3-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Similar spirit: safe memory reclamation without making everyone's life miserable.",
+            "next": "hub-11"
+          },
+          {
+            "id": "hub-4",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is this paper about?",
+                "next": "t0-4-0"
+              },
+              {
+                "text": "What's RCU, roughly?",
+                "next": "t1-4-0"
+              },
+              {
+                "text": "Anything related I should know?",
+                "next": "t3-4-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-4-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+            "next": "t0-4-1"
+          },
+          {
+            "id": "t0-4-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "The goal is to bring RCU into C++26 as a standard facility.",
+            "next": "hub-5"
+          },
+          {
+            "id": "t1-4-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+            "next": "t1-4-1"
+          },
+          {
+            "id": "t1-4-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own.",
+            "next": "hub-6"
+          },
+          {
+            "id": "t3-4-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+            "next": "t3-4-1"
+          },
+          {
+            "id": "t3-4-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Similar spirit: safe memory reclamation without making everyone's life miserable.",
+            "next": "hub-12"
+          },
+          {
+            "id": "hub-5",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What's RCU, roughly?",
+                "next": "t1-5-0"
+              },
+              {
+                "text": "Anything related I should know?",
+                "next": "t3-5-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-5-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+            "next": "t1-5-1"
+          },
+          {
+            "id": "t1-5-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-5-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+            "next": "t3-5-1"
+          },
+          {
+            "id": "t3-5-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Similar spirit: safe memory reclamation without making everyone's life miserable.",
+            "next": "hub-13"
+          },
+          {
+            "id": "hub-6",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is this paper about?",
+                "next": "t0-6-0"
+              },
+              {
+                "text": "Anything related I should know?",
+                "next": "t3-6-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-6-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+            "next": "t0-6-1"
+          },
+          {
+            "id": "t0-6-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "The goal is to bring RCU into C++26 as a standard facility.",
+            "next": "hub-7"
+          },
+          {
+            "id": "t3-6-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+            "next": "t3-6-1"
+          },
+          {
+            "id": "t3-6-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Similar spirit: safe memory reclamation without making everyone's life miserable.",
+            "next": "hub-14"
+          },
+          {
+            "id": "hub-7",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "Anything related I should know?",
+                "next": "t3-7-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t3-7-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+            "next": "t3-7-1"
+          },
+          {
+            "id": "t3-7-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Similar spirit: safe memory reclamation without making everyone's life miserable.",
+            "next": "hub-15"
+          },
+          {
+            "id": "hub-8",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "What else can I tell you?",
+            "choices": [
+              {
+                "text": "What is this paper about?",
+                "next": "t0-8-0"
+              },
+              {
+                "text": "What's RCU, roughly?",
+                "next": "t1-8-0"
+              },
+              {
+                "text": "Where does this get decided?",
+                "next": "t2-8-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-8-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+            "next": "t0-8-1"
+          },
+          {
+            "id": "t0-8-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "The goal is to bring RCU into C++26 as a standard facility.",
+            "next": "hub-9"
+          },
+          {
+            "id": "t1-8-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+            "next": "t1-8-1"
+          },
+          {
+            "id": "t1-8-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own.",
+            "next": "hub-10"
+          },
+          {
+            "id": "t2-8-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+            "next": "t2-8-1"
+          },
+          {
+            "id": "t2-8-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording.",
+            "next": "hub-12"
+          },
+          {
+            "id": "hub-9",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What's RCU, roughly?",
+                "next": "t1-9-0"
+              },
+              {
+                "text": "Where does this get decided?",
+                "next": "t2-9-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-9-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+            "next": "t1-9-1"
+          },
+          {
+            "id": "t1-9-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own.",
+            "next": "hub-11"
+          },
+          {
+            "id": "t2-9-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+            "next": "t2-9-1"
+          },
+          {
+            "id": "t2-9-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording.",
+            "next": "hub-13"
+          },
+          {
+            "id": "hub-10",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is this paper about?",
+                "next": "t0-10-0"
+              },
+              {
+                "text": "Where does this get decided?",
+                "next": "t2-10-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-10-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+            "next": "t0-10-1"
+          },
+          {
+            "id": "t0-10-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "The goal is to bring RCU into C++26 as a standard facility.",
+            "next": "hub-11"
+          },
+          {
+            "id": "t2-10-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+            "next": "t2-10-1"
+          },
+          {
+            "id": "t2-10-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording.",
+            "next": "hub-14"
+          },
+          {
+            "id": "hub-11",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "Where does this get decided?",
+                "next": "t2-11-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t2-11-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+            "next": "t2-11-1"
+          },
+          {
+            "id": "t2-11-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording.",
+            "next": "hub-15"
+          },
+          {
+            "id": "hub-12",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Ask away, there's more.",
+            "choices": [
+              {
+                "text": "What is this paper about?",
+                "next": "t0-12-0"
+              },
+              {
+                "text": "What's RCU, roughly?",
+                "next": "t1-12-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-12-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+            "next": "t0-12-1"
+          },
+          {
+            "id": "t0-12-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "The goal is to bring RCU into C++26 as a standard facility.",
+            "next": "hub-13"
+          },
+          {
+            "id": "t1-12-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+            "next": "t1-12-1"
+          },
+          {
+            "id": "t1-12-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own.",
+            "next": "hub-14"
+          },
+          {
+            "id": "hub-13",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What's RCU, roughly?",
+                "next": "t1-13-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t1-13-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+            "next": "t1-13-1"
+          },
+          {
+            "id": "t1-13-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own.",
+            "next": "hub-15"
+          },
+          {
+            "id": "hub-14",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "Still curious about anything?",
+            "choices": [
+              {
+                "text": "What is this paper about?",
+                "next": "t0-14-0"
+              },
+              {
+                "text": "That's all, thanks!",
+                "next": "bye"
+              }
+            ]
+          },
+          {
+            "id": "t0-14-0",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+            "next": "t0-14-1"
+          },
+          {
+            "id": "t0-14-1",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "The goal is to bring RCU into C++26 as a standard facility.",
+            "next": "hub-15"
+          },
+          {
+            "id": "hub-15",
+            "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
+            "text": "That's about everything from my time here. Good luck out there — mind the readers on your way out, don't block them."
           },
           {
             "id": "bye",
             "speaker": "Daisy on P2545: Read-Copy Update (RCU) [C++26]",
-            "text": "Good luck out there!"
+            "text": "Good luck out there — mind the readers on your way out, don't block them."
           }
         ]
       },
@@ -9598,6 +12558,6 @@
   "generatedBy": {
     "tool": "@game-cv/worldgen",
     "cvName": "Daisy Hollman",
-    "generatedAt": "2026-09-14T18:16:53.637Z"
+    "generatedAt": "2026-09-14T18:18:09.258Z"
   }
 }

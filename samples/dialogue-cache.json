@@ -216,5 +216,115 @@
       }
     ],
     "farewell": "Mind the mailing list — it bites. Good luck out there."
+  },
+  "cb0e803473bf0478": {
+    "intro": "Oh, hello! I'm knee-deep in wording for P2530 right now — hazard pointers, heading for C++26. Concurrent memory reclamation without a garbage collector, standardized. It's a fun kind of headache.",
+    "topics": [
+      {
+        "label": "What is P2530 about?",
+        "lines": [
+          "It's a proposal for hazard pointers, aimed at C++26.",
+          "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+          "It's one of the trickier corners of lock-free programming."
+        ]
+      },
+      {
+        "label": "Where is this being proposed?",
+        "lines": [
+          "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+          "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full."
+        ]
+      },
+      {
+        "label": "Is this related to your other work?",
+        "lines": [
+          "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+          "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation."
+        ]
+      },
+      {
+        "label": "What's it like working on committee papers?",
+        "lines": [
+          "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+          "But when it lands in the standard, it's there for good — that's a strange kind of permanence."
+        ]
+      }
+    ],
+    "farewell": "Back to the wording — mind the data race on your way out."
+  },
+  "1a20de22e47872cf": {
+    "intro": "Ah, welcome — I'm knee-deep in P2545 at the moment, the Read-Copy Update proposal for the C++ committee. RCU's a synchronization technique, and my job here is arguing it deserves a standard home in C++26.",
+    "topics": [
+      {
+        "label": "What is this paper about?",
+        "lines": [
+          "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+          "The goal is to bring RCU into C++26 as a standard facility."
+        ]
+      },
+      {
+        "label": "What's RCU, roughly?",
+        "lines": [
+          "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+          "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own."
+        ]
+      },
+      {
+        "label": "Where does this get decided?",
+        "lines": [
+          "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+          "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording."
+        ]
+      },
+      {
+        "label": "Anything related I should know?",
+        "lines": [
+          "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+          "Similar spirit: safe memory reclamation without making everyone's life miserable."
+        ]
+      }
+    ],
+    "farewell": "Good luck out there — mind the readers on your way out, don't block them."
+  },
+  "e1ec1aefa93d717f": {
+    "intro": "Oh, hello! You've caught me deep in the weeds of P1673 - a proposal for free functions that give you linear algebra built on top of the BLAS. It's headed for C++26, if the committee gods are willing.",
+    "topics": [
+      {
+        "label": "What is P1673 about?",
+        "lines": [
+          "It's a free function interface for linear algebra, based on the BLAS.",
+          "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured."
+        ]
+      },
+      {
+        "label": "Where does this proposal live?",
+        "lines": [
+          "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+          "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard."
+        ]
+      },
+      {
+        "label": "What's the goal here?",
+        "lines": [
+          "To get this into C++26. That's the target on the horizon.",
+          "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast."
+        ]
+      },
+      {
+        "label": "Is this connected to your other standards work?",
+        "lines": [
+          "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+          "This one's specifically about linear algebra, though - a nice focused slice of the larger effort."
+        ]
+      },
+      {
+        "label": "Can I see the actual proposal?",
+        "lines": [
+          "Of course - it's public. You can find it at wg21.link/p1673.",
+          "Fair warning: it reads like a committee paper, because it is one."
+        ]
+      }
+    ],
+    "farewell": "Back to the paper trail - mind the BLAS fumes on your way out."
   }
 }
