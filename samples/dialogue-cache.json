@@ -1,0 +1,330 @@
+{
+  "cf183df25e128565": {
+    "intro": "Oh - hello! Excuse the mess, I've got half a dozen papers on correlated electrons spread across this desk. I'm finishing up my PhD here at the University of Georgia, deep in the Center for Computational Quantum Chemistry.",
+    "topics": [
+      {
+        "label": "What's your thesis about?",
+        "lines": [
+          "I'm writing about correlated electrons in chemical systems, both the theory and the practice of it.",
+          "It's dense stuff, but it's the kind of dense I like getting lost in."
+        ]
+      },
+      {
+        "label": "Who's your advisor?",
+        "lines": [
+          "Henry F. Schaefer III, over at the Center for Computational Quantum Chemistry.",
+          "He's a bit of a legend in the field, honestly - I'm lucky to be learning from him."
+        ]
+      },
+      {
+        "label": "What's the PhD experience like?",
+        "lines": [
+          "Long days of theory, code, and trying to get the two to agree with each other.",
+          "Quantum chemistry doesn't hand you easy answers, but that's part of the appeal."
+        ]
+      },
+      {
+        "label": "When do you finish?",
+        "lines": [
+          "I'm aiming to wrap up in 2013 - that's when this whole chapter closes.",
+          "After that, who knows exactly, but I don't imagine I'll be done with computation."
+        ]
+      },
+      {
+        "label": "Any idea what's next?",
+        "lines": [
+          "Nothing certain yet, but there's a version of me further down the line who ends up deep in developer tools instead of chemistry.",
+          "If you want to see where that goes, you'd have to ask Daisy from Anthropic."
+        ]
+      }
+    ],
+    "farewell": "Back to the electrons - they don't correlate themselves. Good luck out there!"
+  },
+  "db50258b4f62fe24": {
+    "intro": "Oh, hello! Pull up a chair — or a folding chair, since that's mostly what we've got here at P3HPC. I'm serving as Workshop Chair, which mostly means I'm the one making sure the trains run on time.",
+    "topics": [
+      {
+        "label": "What does a Workshop Chair do?",
+        "lines": [
+          "Officially, I'm the Workshop Chair for P3HPC.",
+          "It's less glamorous than it sounds, but someone has to hold the whole thing together."
+        ]
+      },
+      {
+        "label": "What is P3HPC about?",
+        "lines": [
+          "It's the organization I'm volunteering with here — the name's practically the whole job description if you squint.",
+          "I can't give you the fine print, but you can guess it's got HPC in its bones."
+        ]
+      },
+      {
+        "label": "Why volunteer for this?",
+        "lines": [
+          "Honestly, it's the kind of role you take on because you care about the community showing up and having a good workshop, not because anyone's handing out medals.",
+          "Someone's got to chair it — today, that's me."
+        ]
+      },
+      {
+        "label": "Is this connected to your standards work?",
+        "lines": [
+          "If you want to hear about the committee side of things, go find me over at ISO/IEC JTC1/SC22/WG21 — that's a whole different flavor of volunteering.",
+          "This one's more workshop logistics than language wording."
+        ]
+      }
+    ],
+    "farewell": "Mind the extension cords on your way out — see you at the next session!"
+  },
+  "c37a5512d0bb1e5b": {
+    "intro": "Hi there — I'm Daisy, working on developer tools here at Anthropic. It's a bit of a whirlwind, honestly, but a good one. Come, ask me things while I still have a spare minute.",
+    "topics": [
+      {
+        "label": "What do you work on here?",
+        "lines": [
+          "My role is developer tools — that's the honest, if broad, answer.",
+          "There isn't much more I can pin down for you beyond that title, but it's exactly the kind of vague-sounding job that eats your whole day."
+        ]
+      },
+      {
+        "label": "Is this a new role for you?",
+        "lines": [
+          "It's my current one — no end date on it yet, so as far as I know I'm still very much in the middle of it.",
+          "Ask me again later and maybe I'll have a better story for you."
+        ]
+      },
+      {
+        "label": "Where did you work before this?",
+        "lines": [
+          "For that you'd want to talk to some of my earlier selves — the one at Sandia National Laboratories, for instance, or further back at the University of Georgia.",
+          "They can tell you how I got here better than I can from inside it."
+        ]
+      },
+      {
+        "label": "Any of your standards work carry over?",
+        "lines": [
+          "Oh, plenty of that history is still rattling around in me — the C++ committee papers, the executors and linear algebra proposals, hazard pointers, RCU.",
+          "If you want the details on any of those, find the Daisy standing next to that particular proposal. I'm all developer tools now, up here."
+        ]
+      }
+    ],
+    "farewell": "Good luck out there — mind the tooling on your way out."
+  },
+  "1b18a9c3babbabb7": {
+    "intro": "Welcome to Sandia — mind the badge readers. I started here in 2015, and my days split between performance-portable libraries and standards work that outlives any one project.",
+    "topics": [
+      {
+        "label": "What do you actually work on?",
+        "lines": [
+          "A mix of things: Kokkos, the DARMA asynchronous many-task runtime, and mdspan.",
+          "Plus C++ standards committee work, which threads through all of it."
+        ]
+      },
+      {
+        "label": "What is Kokkos for?",
+        "lines": [
+          "It's one of the big pieces of my work here — performance-portable C++ for the kind of hardware diversity national labs deal with.",
+          "It sits alongside DARMA and mdspan as the core of what I do."
+        ]
+      },
+      {
+        "label": "What's DARMA?",
+        "lines": [
+          "The DARMA asynchronous many-task runtime — it's on my plate here too.",
+          "Async, many-task, and very much a Sandia-shaped problem."
+        ]
+      },
+      {
+        "label": "Any standards committee involvement?",
+        "lines": [
+          "Yes, that's a steady thread of the job, not a side project.",
+          "If you want the deep dive on specific proposals, go find me on P0009: MDSPAN — that one grew directly out of work here."
+        ]
+      },
+      {
+        "label": "What tools and languages are we talking?",
+        "lines": [
+          "C++, throughout — Kokkos, DARMA, mdspan, all built on it.",
+          "It's the common thread tying the libraries and the standards work together."
+        ]
+      }
+    ],
+    "farewell": "Back to it — mdspan won't standardize itself. Take care out there."
+  },
+  "dcbf90262bc5419a": {
+    "intro": "Ah, P0009 — mdspan. I'm shepherding this one through WG21, the ISO C++ standards committee, trying to give C++ a proper non-owning multidimensional array view. It's slow, careful, consensus-by-committee work, but it matters.",
+    "topics": [
+      {
+        "label": "What is mdspan actually?",
+        "lines": [
+          "It's a multidimensional array view — a way to look at a chunk of memory as if it had shape, strides, layout, without owning any of it.",
+          "The proposal number is P0009, and it went through ISO/IEC JTC1/SC22/WG21, the C++ standards committee."
+        ]
+      },
+      {
+        "label": "Where can I read the proposal?",
+        "lines": [
+          "It's all public — you can find the paper at wg21.link/p0009.",
+          "Every revision, every bit of wording is out there for anyone to follow along."
+        ]
+      },
+      {
+        "label": "What's it like working through WG21?",
+        "lines": [
+          "It's committee work in the truest sense: papers, revisions, national body comments, more revisions.",
+          "Not glamorous, but this is how something ends up in the actual C++ standard rather than just someone's clever library."
+        ]
+      },
+      {
+        "label": "Is this related to your other proposals?",
+        "lines": [
+          "Yes — I've got other papers moving through the same committee, like the executors work and the linear algebra proposal.",
+          "If you want the parallel and concurrency side of things, go find me over on P0443 or P1673."
+        ]
+      }
+    ],
+    "farewell": "Go on, tell WG21 I said the wording still needs work."
+  },
+  "f6f76332e305ba40": {
+    "intro": "Ah, come to see the paper trail, have you? This is P0443 — the Unified Executors proposal, my ongoing attempt to give C++ a sane, common way to describe \"run this work, somewhere, somehow.\" It lives with the WG21 committee, where it gets argued over in committee rooms and mailing lists in equal measure.",
+    "topics": [
+      {
+        "label": "What is this proposal about?",
+        "lines": [
+          "It's about executors — a unifying abstraction so different parts of C++ can agree on how to launch and schedule work, whether that's a thread pool, a GPU, or something else entirely.",
+          "Before this, everyone rolled their own notion of 'how to run a task,' which made composition a nightmare."
+        ]
+      },
+      {
+        "label": "Where does this proposal live?",
+        "lines": [
+          "It's a WG21 paper — that's the ISO C++ Standards Committee — filed under the number P0443.",
+          "You can find it at wg21.link/p0443 if you want to read the actual wording instead of my summary."
+        ]
+      },
+      {
+        "label": "What's it like working on this?",
+        "lines": [
+          "Slow, deliberate, and full of debate — that's just the nature of standards work. Every word gets scrutinized by people who care very much about edge cases.",
+          "It's satisfying in a different way than shipping code — you're trying to get something right for everyone, for years to come."
+        ]
+      },
+      {
+        "label": "Any related proposals I should know?",
+        "lines": [
+          "This isn't my only paper in front of the committee — there's also P0009 on MDSPAN and P1673 on linear algebra, if you want to see more of what I've brought to WG21.",
+          "You could also just go talk to me at the committee meetings directly — I'm there too."
+        ]
+      }
+    ],
+    "farewell": "Mind the mailing list — it bites. Good luck out there."
+  },
+  "cb0e803473bf0478": {
+    "intro": "Oh, hello! I'm knee-deep in wording for P2530 right now — hazard pointers, heading for C++26. Concurrent memory reclamation without a garbage collector, standardized. It's a fun kind of headache.",
+    "topics": [
+      {
+        "label": "What is P2530 about?",
+        "lines": [
+          "It's a proposal for hazard pointers, aimed at C++26.",
+          "The idea is to give programmers a standard way to safely reclaim memory in concurrent data structures without leaks or use-after-free.",
+          "It's one of the trickier corners of lock-free programming."
+        ]
+      },
+      {
+        "label": "Where is this being proposed?",
+        "lines": [
+          "Through WG21 — the ISO/IEC JTC1/SC22 C++ Standards Committee.",
+          "You can actually read the paper yourself at wg21.link/p2530, if you want to see the wording in full."
+        ]
+      },
+      {
+        "label": "Is this related to your other work?",
+        "lines": [
+          "Very much so — if you've talked to me about P2545, that's Read-Copy Update, another reclamation scheme heading for C++26.",
+          "Hazard pointers and RCU are sort of siblings: different strategies for the same underlying problem of safe concurrent memory reclamation."
+        ]
+      },
+      {
+        "label": "What's it like working on committee papers?",
+        "lines": [
+          "Slow, precise, and oddly satisfying. Every sentence in the wording has to survive a room full of very sharp, very skeptical people.",
+          "But when it lands in the standard, it's there for good — that's a strange kind of permanence."
+        ]
+      }
+    ],
+    "farewell": "Back to the wording — mind the data race on your way out."
+  },
+  "1a20de22e47872cf": {
+    "intro": "Ah, welcome — I'm knee-deep in P2545 at the moment, the Read-Copy Update proposal for the C++ committee. RCU's a synchronization technique, and my job here is arguing it deserves a standard home in C++26.",
+    "topics": [
+      {
+        "label": "What is this paper about?",
+        "lines": [
+          "It's called P2545: Read-Copy Update, or RCU for short — a proposal working its way through WG21, the ISO C++ Standards Committee.",
+          "The goal is to bring RCU into C++26 as a standard facility."
+        ]
+      },
+      {
+        "label": "What's RCU, roughly?",
+        "lines": [
+          "It's a concurrency mechanism — reads and copies coordinated so readers never block, and updates happen without disturbing them.",
+          "That's the whole pitch: getting that pattern something official and portable, rather than everyone rolling their own."
+        ]
+      },
+      {
+        "label": "Where does this get decided?",
+        "lines": [
+          "This lives with WG21, the ISO/IEC JTC1/SC22/WG21 C++ Standards Committee — that's where papers like this get argued over, revised, and hopefully voted in.",
+          "You can find the paper itself at wg21.link/p2545, if you want to read the actual wording."
+        ]
+      },
+      {
+        "label": "Anything related I should know?",
+        "lines": [
+          "If you're curious about other concurrency work I've put in front of the committee, go find me over at P2530 — that's the Hazard Pointers proposal, also aimed at C++26.",
+          "Similar spirit: safe memory reclamation without making everyone's life miserable."
+        ]
+      }
+    ],
+    "farewell": "Good luck out there — mind the readers on your way out, don't block them."
+  },
+  "e1ec1aefa93d717f": {
+    "intro": "Oh, hello! You've caught me deep in the weeds of P1673 - a proposal for free functions that give you linear algebra built on top of the BLAS. It's headed for C++26, if the committee gods are willing.",
+    "topics": [
+      {
+        "label": "What is P1673 about?",
+        "lines": [
+          "It's a free function interface for linear algebra, based on the BLAS.",
+          "So instead of wrapping everything in objects and methods, you get plain functions you call directly - much closer to how the BLAS itself is structured."
+        ]
+      },
+      {
+        "label": "Where does this proposal live?",
+        "lines": [
+          "It's going through ISO/IEC JTC1/SC22/WG21 - the C++ Standards Committee, in other words.",
+          "That's where all the arguing, refining, and eventual consensus-building happens before anything becomes part of the standard."
+        ]
+      },
+      {
+        "label": "What's the goal here?",
+        "lines": [
+          "To get this into C++26. That's the target on the horizon.",
+          "The BLAS has decades of numerical computing wisdom baked into it - the aim is to bring that same power into standard C++ without losing what makes it fast."
+        ]
+      },
+      {
+        "label": "Is this connected to your other standards work?",
+        "lines": [
+          "It sits alongside my other proposals in the committee - if you want the bigger picture of what I'm doing at WG21, there's a version of me at the standards meetings itself who can talk more broadly.",
+          "This one's specifically about linear algebra, though - a nice focused slice of the larger effort."
+        ]
+      },
+      {
+        "label": "Can I see the actual proposal?",
+        "lines": [
+          "Of course - it's public. You can find it at wg21.link/p1673.",
+          "Fair warning: it reads like a committee paper, because it is one."
+        ]
+      }
+    ],
+    "farewell": "Back to the paper trail - mind the BLAS fumes on your way out."
+  }
+}
