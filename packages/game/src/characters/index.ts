@@ -17,7 +17,7 @@ import type { NPC } from "@game-cv/schema";
 export type Direction = "up" | "down" | "left" | "right";
 
 export const CHARACTER_SHEET_KEY = "characters";
-const CHARACTER_SHEET_URL = "assets/characters/characters.png";
+const CHARACTER_SHEET_URL = `${import.meta.env.BASE_URL}assets/characters/characters.png`;
 const FRAME_SIZE = 16;
 const FRAMES_PER_CHARACTER = 12;
 const CHARACTER_COUNT = 10;

@@ -18,7 +18,7 @@ async function loadWorld(): Promise<World> {
   if (window.GAME_CV_WORLD) return window.GAME_CV_WORLD;
 
   const params = new URLSearchParams(window.location.search);
-  const url = params.get("world") ?? "world.json";
+  const url = params.get("world") ?? `${import.meta.env.BASE_URL}world.json`;
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Failed to load world from ${url}: ${res.status}`);

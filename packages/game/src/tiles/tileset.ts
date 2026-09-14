@@ -7,7 +7,7 @@
  */
 
 export const TILESET_KEY = "roguelike-sheet";
-export const TILESET_URL = "assets/tiles/roguelike-sheet.png";
+export const TILESET_URL = `${import.meta.env.BASE_URL}assets/tiles/roguelike-sheet.png`;
 export const SOURCE_TILE_SIZE = 16;
 export const SHEET_SPACING = 1;
 export const SHEET_COLUMNS = 57;
