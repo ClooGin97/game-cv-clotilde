@@ -3,7 +3,7 @@
  *
  * The sheet `public/assets/characters/characters.png` is cut from Kenney's CC0
  * "RPG Urban Pack" (see public/assets/CHARACTERS-LICENSE.md). It is 4 columns
- * by 18 rows of 16x16 frames. Each character occupies a block of 3 rows:
+ * by 30 rows of 16x16 frames. Each character occupies a block of 3 rows:
  *
  *   row 0: standing   (columns: left, down, up, right)
  *   row 1: walk frame A
@@ -20,7 +20,7 @@ export const CHARACTER_SHEET_KEY = "characters";
 const CHARACTER_SHEET_URL = "assets/characters/characters.png";
 const FRAME_SIZE = 16;
 const FRAMES_PER_CHARACTER = 12;
-const CHARACTER_COUNT = 6;
+const CHARACTER_COUNT = 10;
 /** Source frames are 16px; scale to fill a 32px tile. Nearest-neighbour keeps pixels crisp. */
 export const CHARACTER_SCALE = 2;
 const WALK_FRAME_RATE = 8;
@@ -35,6 +35,11 @@ const CHARACTER_INDEX: Record<string, number> = {
   librarian: 2, // grey hair and beard, green shirt
   builder: 3, // yellow hard hat
   engineer: 5, // dark hair with orange headband, dark outfit
+  // 6-9 are recoloured from the blocks above; see CHARACTERS-LICENSE.md.
+  champion: 6, // gold
+  researcher: 7, // academic blue
+  speaker: 8, // violet
+  volunteer: 9, // teal
 };
 /** Grey shirt, fair hair: used for any sprite key the sheet doesn't know. */
 const DEFAULT_CHARACTER_INDEX = 4;
