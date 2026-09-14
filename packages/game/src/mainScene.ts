@@ -1,6 +1,8 @@
 import Phaser from "phaser";
 import type { World, NPC } from "@game-cv/schema";
 import { DialogueBox } from "./dialogueBox.ts";
+import type { Hud } from "./ui/hud.ts";
+import { PIXEL_FONT } from "./ui/layer.ts";
 
 // Placeholder colours per tile id, until a real tileset exists.
 // 0 = empty (rendered as nothing).
@@ -15,10 +17,13 @@ const DEFAULT_TILE_COLOR = 0x444444;
 
 const PLAYER_SPEED = 140;
 const TALK_DISTANCE_TILES = 1.5;
+// 960x540 viewport at zoom 2 shows 15 x 8.4 tiles of 32px, which reads well for a top-down RPG.
+const CAMERA_ZOOM = 2;
 
 export class MainScene extends Phaser.Scene {
   private world!: World;
   private dialogueBox!: DialogueBox;
+  private hud!: Hud;
 
   private player!: Phaser.GameObjects.Arc & { body: Phaser.Physics.Arcade.Body };
   private playerLabel!: Phaser.GameObjects.Text;
@@ -28,13 +33,14 @@ export class MainScene extends Phaser.Scene {
 
   private npcSprites: { npc: NPC; sprite: Phaser.GameObjects.Arc; hintText: Phaser.GameObjects.Text }[] = [];
   private promptText!: Phaser.GameObjects.Text;
-  private areaLabelText!: Phaser.GameObjects.Text;
+  private currentAreaId: string | null = null;
   private nearbyNpc: NPC | null = null;
 
-  constructor(world: World, dialogueBox: DialogueBox) {
+  constructor(world: World, dialogueBox: DialogueBox, hud: Hud) {
     super("MainScene");
     this.world = world;
     this.dialogueBox = dialogueBox;
+    this.hud = hud;
   }
 
   create(): void {
@@ -58,11 +64,7 @@ export class MainScene extends Phaser.Scene {
       }
     }
 
-    // Area labels (shown when the player walks in, not drawn permanently).
-    this.areaLabelText = this.add
-      .text(8, 8, "", { fontFamily: "system-ui, sans-serif", fontSize: "16px", color: "#ffffff", backgroundColor: "#00000099", padding: { x: 8, y: 4 } })
-      .setScrollFactor(0)
-      .setDepth(1000);
+    // Area labels are shown by the DOM HUD banner (see update()), not drawn permanently.
 
     // Invisible static colliders, one per solid tile.
     this.collisionGroup = this.physics.add.staticGroup();
@@ -123,15 +125,18 @@ export class MainScene extends Phaser.Scene {
       this.npcSprites.push({ npc, sprite, hintText });
     }
 
+    // "Press SPACE to talk" prompt: world-space text in the pixel font (rendered at
+    // 8px and scaled up by the camera zoom so it stays crisp and chunky).
     this.promptText = this.add
-      .text(0, 0, "Press SPACE to talk", {
-        fontFamily: "system-ui, sans-serif",
-        fontSize: "12px",
-        color: "#111111",
+      .text(0, 0, "SPACE  TALK", {
+        fontFamily: PIXEL_FONT,
+        fontSize: "8px",
+        color: "#14162b",
         backgroundColor: "#f4d35e",
-        padding: { x: 6, y: 3 },
+        padding: { x: 5, y: 4 },
       })
       .setOrigin(0.5, 1)
+      .setDepth(900)
       .setVisible(false);
 
     // Input.
@@ -149,15 +154,20 @@ export class MainScene extends Phaser.Scene {
         return;
       }
       if ((event.key === " " || event.key === "Enter") && this.nearbyNpc) {
+        this.hud.markTalked(this.nearbyNpc);
         this.dialogueBox.open(this.nearbyNpc.dialogue, () => {
           this.promptText.setVisible(false);
         });
       }
     });
 
-    // World bounds match the map size.
+    // World bounds match the map size; the camera is zoomed in and follows the player.
     this.physics.world.setBounds(0, 0, map.width * tileSize, map.height * tileSize);
-    this.cameras.main.setBounds(0, 0, map.width * tileSize, map.height * tileSize);
+    const camera = this.cameras.main;
+    camera.setBounds(0, 0, map.width * tileSize, map.height * tileSize);
+    camera.setZoom(CAMERA_ZOOM);
+    camera.startFollow(this.player, true, 0.12, 0.12);
+    camera.fadeIn(700, 11, 12, 22);
   }
 
   update(): void {
@@ -213,6 +223,10 @@ export class MainScene extends Phaser.Scene {
         playerTileY >= a.bounds.y &&
         playerTileY < a.bounds.y + a.bounds.height
     );
-    this.areaLabelText.setText(area ? area.label : "");
+    const areaId = area?.id ?? null;
+    if (areaId !== this.currentAreaId) {
+      this.currentAreaId = areaId;
+      if (area) this.hud.showArea(area.label);
+    }
   }
 }
