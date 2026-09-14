@@ -13,8 +13,10 @@ export const experienceModule: NpcModule = {
       const name = `${firstName} from ${job.organization}`;
       const years = formatRange(job.startDate, job.endDate);
 
-      const intro = `Hi! This is me at ${job.organization}, where I was a ${job.title}` +
-        (years ? ` from ${years}` : "") + (job.location ? ` in ${job.location}.` : ".");
+      const intro = `Hi! This is me at ${job.organization}` +
+        (job.title ? `, working as ${job.title}` : "") +
+        (years ? ` from ${years}` : "") +
+        (job.location ? ` in ${job.location}` : "") + ".";
 
       const choices = [];
       const nodes = [];

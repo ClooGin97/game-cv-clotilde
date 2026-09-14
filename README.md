@@ -24,10 +24,16 @@ the fixture until the upstream stage is real.
 
 | # | Role | Package | Input → Output | Start here |
 |---|---|---|---|---|
-| 1 | **Parser** | [`packages/parser`](packages/parser) | PDF → `cv.json` | [README](packages/parser/README.md) |
+| 1 | **Parser** (Daisy) — done | [`packages/parser`](packages/parser) | PDF/HTML → `cv.json` | [README](packages/parser/README.md) |
 | 2 | **World Builder** | [`packages/worldgen`](packages/worldgen) | `cv.json` → `world.json` | [README](packages/worldgen/README.md) |
-| 3 | **Game Engine** | [`packages/game`](packages/game) | `world.json` → browser game | [README](packages/game/README.md) |
-| 4 | **Pipeline, Art & Demo** | [`packages/cli`](packages/cli), `assets/`, deploy | everything → live demo | [README](packages/cli/README.md) |
+| 3 | **Game Engine** (Daisy) | [`packages/game`](packages/game) | `world.json` → browser game | [README](packages/game/README.md) |
+| 4 | **Import Web App** | `packages/web` (to create) | upload a CV → hosted game | see below |
+| 5 | **Pipeline, Art & Demo** | [`packages/cli`](packages/cli), `assets/`, deploy | everything → live demo | [README](packages/cli/README.md) |
+
+**Import Web App**: a page where anyone uploads a resume (PDF or HTML), the server runs
+`parseCv` then `generateWorld`, and they get a URL of their playable world (the game package
+accepts `?world=<url>` or `window.GAME_CV_WORLD`). Needs an `ANTHROPIC_API_KEY` server-side; never
+ship it to the browser.
 
 Each README has the role's inputs, outputs, a suggested plan, stretch goals, and a
 "definition of done for the demo".
