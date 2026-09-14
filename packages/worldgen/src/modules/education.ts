@@ -1,5 +1,5 @@
 import type { Dialogue, NPC } from "@game-cv/schema";
-import { formatRange, list } from "./format.ts";
+import { article, formatRange, list } from "./format.ts";
 import { UNPLACED, type NpcModule } from "./types.ts";
 
 /**
@@ -21,7 +21,7 @@ export const educationModule: NpcModule = {
 
       const degree = [edu.degree, edu.field ? `in ${edu.field}` : undefined].filter(Boolean).join(" ");
       const intro = `Oh hey! I'm ${firstName}, back in my ${edu.institution} days.` +
-        (degree ? ` I did a ${degree} here${years ? ` from ${years}` : ""}.` : "");
+        (degree ? ` I did ${article(degree)} ${degree} here${years ? ` from ${years}` : ""}.` : "");
 
       const choices = [];
       const nodes = [];
