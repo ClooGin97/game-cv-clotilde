@@ -7,6 +7,13 @@ import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { parseCv } from "./index.ts";
 
+// Load ANTHROPIC_API_KEY from a repo-root .env if present; a real env var still wins.
+try {
+  process.loadEnvFile(".env");
+} catch {
+  // no .env file; rely on the environment
+}
+
 const [, , input, output] = process.argv;
 if (!input) {
   console.error("usage: parse-cv <resume.pdf|.html|.md|.txt> [out.json]");
