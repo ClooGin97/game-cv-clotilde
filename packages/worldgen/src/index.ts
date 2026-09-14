@@ -1,22 +1,49 @@
 import type { CV, World } from "@game-cv/schema";
 import { educationModule } from "./modules/education.ts";
-import type { NpcModule } from "./modules/types.ts";
+import { experienceModule } from "./modules/experience.ts";
+import type { ModuleContext, NpcModule } from "./modules/types.ts";
+import { layoutStops, type Stop } from "./layout.ts";
+import { createRandom } from "./random.ts";
 
 export type { ModuleContext, NpcModule } from "./modules/types.ts";
-export { educationModule };
+export { educationModule, experienceModule };
 
-/** Register new section modules here. Order = order of areas on the map. */
-export const modules: NpcModule[] = [educationModule];
+/** Register new section modules here. Order = order of stops along the train line. */
+export const modules: NpcModule[] = [educationModule, experienceModule];
 
 /**
  * Turn a parsed CV into a playable world.
  *
  * Steps (see README):
  *  1. Run every module to get NPCs grouped by section.
- *  2. Lay out one area per non-empty section on a tile map.
- *  3. Place each section's NPCs inside its area, replacing UNPLACED.
- *  4. Pick a spawn point on the connecting path.
+ *  2. Lay out one train stop per non-empty section on a tile map.
+ *  3. Place each section's NPCs inside its stop, replacing UNPLACED.
+ *  4. Pick a spawn point on the connecting rail.
  */
-export function generateWorld(_cv: CV): World {
-  throw new Error("generateWorld is not implemented yet — this is the World Builder role's job");
+export function generateWorld(cv: CV): World {
+  const firstName = cv.meta.name.split(" ")[0] || cv.meta.name;
+  const random = createRandom(JSON.stringify(cv));
+  const ctx: ModuleContext = { cv, firstName, random };
+
+  const stops: Stop[] = modules
+    .map((mod) => ({
+      id: `area-${mod.section}`,
+      label: mod.areaLabel,
+      theme: mod.theme,
+      section: mod.section,
+      npcs: mod.build(ctx),
+    }))
+    .filter((stop) => stop.npcs.length > 0);
+
+  const { map, npcs, spawn } = layoutStops(stops, random);
+
+  return {
+    schemaVersion: 1,
+    title: `The World of ${cv.meta.name}`,
+    intro: `Walk around and talk to the different ${firstName}s to learn about their career. Arrow keys to move, space to talk.`,
+    player: { spawn, sprite: "player" },
+    map,
+    npcs,
+    generatedBy: { tool: "@game-cv/worldgen", cvName: cv.meta.name, generatedAt: new Date().toISOString() },
+  };
 }

@@ -1,4 +1,5 @@
 import type { Dialogue, NPC } from "@game-cv/schema";
+import { formatRange, list } from "./format.ts";
 import { UNPLACED, type NpcModule } from "./types.ts";
 
 /**
@@ -10,8 +11,8 @@ import { UNPLACED, type NpcModule } from "./types.ts";
  */
 export const educationModule: NpcModule = {
   section: "education",
-  areaLabel: "Campus",
-  theme: "campus",
+  areaLabel: "Beach",
+  theme: "beach",
 
   build({ cv, firstName }) {
     return cv.education.map((edu): NPC => {
@@ -60,15 +61,3 @@ export const educationModule: NpcModule = {
   },
 };
 
-function formatRange(start?: string, end?: string | null): string | undefined {
-  if (!start) return undefined;
-  const year = (d: string) => d.slice(0, 4);
-  if (end === null) return `${year(start)}–now`;
-  if (end === undefined) return year(start);
-  return `${year(start)}–${year(end)}`;
-}
-
-function list(items: string[]): string {
-  if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
