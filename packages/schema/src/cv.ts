@@ -21,6 +21,7 @@ export type CVSection =
   | "skills"
   | "awards"
   | "publications"
+  | "talks"
   | "volunteering";
 
 export interface CVMeta {
@@ -69,7 +70,8 @@ export interface Education extends BaseEntry {
 
 export interface Experience extends BaseEntry {
   organization: string;
-  title: string;
+  /** May be missing when the source doesn't state it. */
+  title?: string;
   /** e.g. "full-time", "internship", "contract". Free text. */
   employmentType?: string;
   technologies?: string[];
@@ -104,6 +106,15 @@ export interface Publication extends BaseEntry {
   url?: string;
 }
 
+export interface Talk extends BaseEntry {
+  title: string;
+  /** Conference or venue, e.g. "CppCon 2025". */
+  event?: string;
+  /** e.g. "keynote", "talk", "workshop". */
+  kind?: string;
+  url?: string;
+}
+
 export interface Volunteering extends BaseEntry {
   organization: string;
   role?: string;
@@ -119,6 +130,7 @@ export interface CV {
   skills: SkillGroup[];
   awards?: Award[];
   publications?: Publication[];
+  talks?: Talk[];
   volunteering?: Volunteering[];
   /** Anything the parser found but couldn't classify. Keep it so nothing is silently lost. */
   unclassified?: { heading: string; text: string }[];

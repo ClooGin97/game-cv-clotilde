@@ -16,6 +16,11 @@ function endDate(v: string | null): string | null | undefined {
   return v;
 }
 
+/** Keep only entries whose key field (institution, organization, name) the model actually found. */
+function present<T, K extends keyof T>(items: T[], key: K): (T & Record<K, NonNullable<T[K]>>)[] {
+  return items.filter((e): e is T & Record<K, NonNullable<T[K]>> => e[key] !== null && e[key] !== "");
+}
+
 const id = (section: CVSection, i: number) => `${section}-${i + 1}`;
 
 type RawBase = { startDate: string | null; endDate: string | null; location: string | null; highlights: string[] };
@@ -48,7 +53,7 @@ export function toCv(raw: RawCv, meta: { sourceFile?: string; parser: string }):
       parsedAt: new Date().toISOString(),
       parser: meta.parser,
     },
-    education: raw.education.map((e, i) => ({
+    education: present(raw.education, "institution").map((e, i) => ({
       id: id("education", i),
       ...base(e),
       institution: e.institution,
@@ -58,15 +63,15 @@ export function toCv(raw: RawCv, meta: { sourceFile?: string; parser: string }):
       honors: list(e.honors),
       courses: list(e.courses),
     })),
-    experience: raw.experience.map((e, i) => ({
+    experience: present(raw.experience, "organization").map((e, i) => ({
       id: id("experience", i),
       ...base(e),
       organization: e.organization,
-      title: e.title,
+      title: opt(e.title),
       employmentType: opt(e.employmentType),
       technologies: list(e.technologies),
     })),
-    projects: raw.projects.map((e, i) => ({
+    projects: present(raw.projects, "name").map((e, i) => ({
       id: id("projects", i),
       ...base(e),
       name: e.name,
@@ -94,6 +99,16 @@ export function toCv(raw: RawCv, meta: { sourceFile?: string; parser: string }):
         title: e.title,
         venue: opt(e.venue),
         authors: list(e.authors),
+        url: opt(e.url),
+      })),
+    ),
+    talks: some(
+      raw.talks.map((e, i) => ({
+        id: id("talks", i),
+        ...base(e),
+        title: e.title,
+        event: opt(e.event),
+        kind: opt(e.kind),
         url: opt(e.url),
       })),
     ),
