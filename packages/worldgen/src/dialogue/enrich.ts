@@ -22,7 +22,10 @@ const DialogueOut = z.object({
     .array(
       z.object({
         label: z.string().describe("What the player asks, as a short question. 3–7 words."),
-        lines: z.array(z.string()).describe("1–3 replies shown one after another. Each 1–3 sentences."),
+        lines: z
+          .union([z.array(z.string()), z.string()])
+          .transform((v) => (typeof v === "string" ? [v] : v))
+          .describe("An array of 1–3 replies shown one after another. Each 1–3 sentences."),
       }),
     )
     .describe("3 to 5 distinct topics. Every fact must come from the entry."),
