@@ -146,12 +146,19 @@ const POPULATED_SECTIONS = [
   "volunteering",
 ] as const satisfies readonly (keyof CV)[];
 
-/** The real parsed CVs in samples/, which exercise sections the fixture leaves empty. */
+/**
+ * The real parsed CVs in samples/, which exercise sections the fixture leaves empty.
+ * samples/ also holds non-CV JSON (the dialogue cache), so match on shape, not filename.
+ */
 function realSamples(): CV[] {
   const dir = new URL("../../../samples/", import.meta.url);
-  return readdirSync(dir)
+  const cvs = readdirSync(dir)
     .filter((file) => file.endsWith(".json"))
-    .map((file) => JSON.parse(readFileSync(new URL(file, dir), "utf8")) as CV);
+    .map((file) => JSON.parse(readFileSync(new URL(file, dir), "utf8")) as CV)
+    .filter((doc) => doc?.schemaVersion === 1 && typeof doc?.meta?.name === "string");
+
+  assert.ok(cvs.length > 0, "no sample CVs found — this test would silently check nothing");
+  return cvs;
 }
 
 /** Marks every tile the player can walk to from the spawn point. */
