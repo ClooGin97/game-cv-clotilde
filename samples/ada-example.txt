@@ -1,0 +1,39 @@
+ADA EXAMPLE
+Software Engineer | Portland, OR | ada@example.com | https://ada.example.com | github.com/adaexample
+
+SUMMARY
+Backend engineer who likes distributed systems, teaching, and building small games on weekends.
+
+EXPERIENCE
+
+Staff Engineer, Tinyco (Remote)                                   Apr 2022 - Present
+  - First engineering hire; designed the initial architecture
+  - Shipped the public API used by 300+ customers
+  Technologies: TypeScript, Postgres, AWS
+
+Software Engineer, Google (Seattle, WA)                          Aug 2018 - Mar 2022
+  - Built the storage layer for an internal metrics pipeline handling 2M events/sec
+  - Led a team of four on the migration from a monolith to services
+  - Mentored six interns across three summers
+  Technologies: Go, C++, Spanner, Kubernetes
+
+EDUCATION
+
+Reed College, Portland, OR                                        Sep 2014 - May 2018
+B.A. in Computer Science, GPA 3.8/4.0, Phi Beta Kappa
+Senior thesis on consensus protocols in unreliable networks
+
+PROJECTS
+
+Pocket Raycaster (2021) - https://github.com/adaexample/pocket-raycaster
+A 400-line raycasting engine that runs in a terminal. Rust.
+
+SKILLS
+Languages: Go, TypeScript, Rust, C++, Python
+Infrastructure: Kubernetes, Postgres, AWS, Terraform
+
+AWARDS
+Best Paper, Student Track - PDX Systems Workshop, 2018
+
+INTERESTS
+Bouldering, sourdough, retro game consoles.
