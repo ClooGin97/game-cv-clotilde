@@ -68,6 +68,12 @@ Tiles and sprites live in [`assets/`](assets/) — Kenney's
 never by path; [`assets/README.md`](assets/README.md) is the legend of tile ids and sprite keys,
 and [`assets/asset-pack.json`](assets/asset-pack.json) is the same thing for the engine to load.
 
+## Sample resumes
+
+[`samples/`](samples/) has four invented resumes in four layouts for the parser to chew on —
+single-column, two-column, academic, and a functional career-changer CV.
+[`samples/README.md`](samples/README.md) says what each one is designed to break.
+
 ## Conventions
 
 - **Branches:** one per person or feature; PRs into `main`. Keep `main` building — the deploy
