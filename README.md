@@ -4,6 +4,9 @@ Turn a CV into a 2D top-down game. Visitors to your personal site walk around a 
 talk to versions of you — *Daisy from college* tells them your major and GPA, *Daisy from Google*
 tells them what you built there and when. Works for anyone's resume, not just ours.
 
+**Try it:** https://neighborhood-vessels-lender-amendments.trycloudflare.com (a Cloudflare quick tunnel to
+Daisy's laptop running `npm run web`; the URL changes each time the tunnel restarts).
+
 ## How it works
 
 ```

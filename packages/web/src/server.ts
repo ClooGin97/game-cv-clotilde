@@ -59,7 +59,7 @@ async function handleParse(req: IncomingMessage, res: ServerResponse): Promise<v
   const sourceFile = String(req.headers["x-filename"] ?? "resume.pdf");
   console.log(`parsing ${sourceFile} (${bytes.length} bytes)`);
 
-  const cv = await parseCv(bytes, { sourceFile });
+  const cv = await withRetry(() => parseCv(bytes, { sourceFile }), 2);
   const world = await enrichWorldDialogue(generateWorld(cv), cv, { cachePath: join(WORLDS_DIR, "dialogue-cache.json"), log: console.log });
 
   const id = randomBytes(6).toString("hex");
@@ -69,6 +69,20 @@ async function handleParse(req: IncomingMessage, res: ServerResponse): Promise<v
 
   res.writeHead(200, { "content-type": "application/json" });
   res.end(JSON.stringify({ id, name: cv.meta.name, npcs: world.npcs.length, play: `/play?world=/worlds/${id}.json` }));
+}
+
+/** The API occasionally drops a long streaming response ("terminated"); one retry is cheap insurance. */
+async function withRetry<T>(fn: () => Promise<T>, attempts: number): Promise<T> {
+  let lastError: unknown;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      console.warn(`attempt ${i + 1} failed: ${(err as Error).message}`);
+    }
+  }
+  throw lastError;
 }
 
 function safe(p: string): string {
