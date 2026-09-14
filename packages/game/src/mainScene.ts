@@ -45,9 +45,6 @@ export class MainScene extends Phaser.Scene {
 
   preload(): void {
     preloadCharacters(this);
-  }
-
-  preload(): void {
     preloadTiles(this);
   }
 
