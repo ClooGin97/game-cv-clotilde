@@ -1,0 +1,11 @@
+name = "game-cv"
+main = "src/worker.ts"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static site: landing page at /, the built game at /play/. The worker only sees /api/*.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# The Anthropic key is a secret, never in this file:  npx wrangler secret put ANTHROPIC_API_KEY

@@ -7,6 +7,7 @@
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { enrichWorldDialogue } from "./dialogue/enrich.ts";
+import { fileCache } from "./dialogue/fileCache.ts";
 import { generateWorld } from "./index.ts";
 
 try {
@@ -23,7 +24,11 @@ if (!input) {
   process.exit(2);
 }
 const cv = JSON.parse(await readFile(input, "utf8"));
-const world = await enrichWorldDialogue(generateWorld(cv), cv, { useLlm: useLlm && Boolean(process.env.ANTHROPIC_API_KEY), log: (m) => console.error(m) });
+const world = await enrichWorldDialogue(generateWorld(cv), cv, {
+  useLlm: useLlm && Boolean(process.env.ANTHROPIC_API_KEY),
+  cache: fileCache("samples/dialogue-cache.json"),
+  log: (m) => console.error(m),
+});
 const json = JSON.stringify(world, null, 2) + "\n";
 if (output) {
   await writeFile(output, json);

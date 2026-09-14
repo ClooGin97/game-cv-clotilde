@@ -1,0 +1,22 @@
+{
+  "name": "@game-cv/worker",
+  "version": "0.1.0",
+  "description": "Cloudflare Worker: landing page + upload API + the game, deployed as one static site with an API route.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.ts",
+    "deploy": "node build.ts && wrangler deploy",
+    "dev": "node build.ts && wrangler dev",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@game-cv/parser": "*",
+    "@game-cv/schema": "*",
+    "@game-cv/worldgen": "*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250901.0",
+    "wrangler": "^4.0.0"
+  }
+}

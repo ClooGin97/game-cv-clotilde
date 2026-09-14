@@ -1,5 +1,6 @@
 import type { CV, World } from "@game-cv/schema";
-export { enrichWorldDialogue } from "./dialogue/enrich.ts";
+export { enrichWorldDialogue, type CacheStore, type EnrichOptions } from "./dialogue/enrich.ts";
+export { fileCache } from "./dialogue/fileCache.ts";
 export { buildDialogue, type DialogueSpec, type Topic } from "./dialogue/builder.ts";
 import { educationModule } from "./modules/education.ts";
 import { experienceModule } from "./modules/experience.ts";

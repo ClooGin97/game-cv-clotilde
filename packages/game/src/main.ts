@@ -19,6 +19,14 @@ async function loadWorld(): Promise<World> {
 
   const params = new URLSearchParams(window.location.search);
   const url = params.get("world") ?? `${import.meta.env.BASE_URL}world.json`;
+
+  // The upload page hands over a freshly generated world through localStorage (same origin).
+  if (url === "local") {
+    const stored = localStorage.getItem("gameCvWorld");
+    if (!stored) throw new Error("No generated world found. Upload a CV first.");
+    return JSON.parse(stored) as World;
+  }
+
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Failed to load world from ${url}: ${res.status}`);

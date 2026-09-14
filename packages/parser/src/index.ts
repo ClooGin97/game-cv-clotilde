@@ -98,7 +98,7 @@ function toContentBlock(bytes: Uint8Array, sourceFile?: string): UserContent {
   if (isPdf) {
     return {
       type: "document",
-      source: { type: "base64", media_type: "application/pdf", data: Buffer.from(bytes).toString("base64") },
+      source: { type: "base64", media_type: "application/pdf", data: toBase64(bytes) },
     };
   }
 
@@ -107,6 +107,15 @@ function toContentBlock(bytes: Uint8Array, sourceFile?: string): UserContent {
     text = htmlToText(text);
   }
   return { type: "text", text: `<cv>\n${text}\n</cv>` };
+}
+
+/** Runtime-agnostic base64 (no Buffer), so this also runs in serverless runtimes. */
+function toBase64(bytes: Uint8Array): string {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
 }
 
 /** Good-enough HTML to text: drop scripts/styles, turn block tags into newlines, strip the rest. */

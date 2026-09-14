@@ -7,8 +7,6 @@
  * regenerating a world is free and deterministic once the cache is committed.
  */
 import Anthropic from "@anthropic-ai/sdk";
-import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
 import { z } from "zod";
 import type { CV, NPC, NpcDialogue, World } from "@game-cv/schema";
 import { buildDialogue, specFromSimpleDialogue, type DialogueSpec } from "./builder.ts";
@@ -55,23 +53,31 @@ const tool: Anthropic.Tool = {
   })(),
 };
 
-interface Cache {
+export interface DialogueCache {
   [key: string]: DialogueOut;
 }
 
+/** Where cached model output lives. Node callers pass a file-backed store; serverless callers may pass none. */
+export interface CacheStore {
+  load(): Promise<DialogueCache>;
+  save(cache: DialogueCache): Promise<void>;
+}
+
 export interface EnrichOptions {
-  cachePath?: string;
-  /** Set false to skip the model even when a key is present (template text only). */
+  cache?: CacheStore;
+  /** Set false to skip the model (template text only). Defaults to true when a client or key is available. */
   useLlm?: boolean;
+  /** A preconfigured client, for runtimes that don't read the environment (e.g. a Worker). */
+  client?: Anthropic;
   log?: (msg: string) => void;
 }
 
 export async function enrichWorldDialogue(world: World, cv: CV, options: EnrichOptions = {}): Promise<World> {
   const log = options.log ?? (() => {});
-  const cachePath = options.cachePath ?? "samples/dialogue-cache.json";
-  const cache = await loadCache(cachePath);
-  const useLlm = options.useLlm ?? Boolean(process.env.ANTHROPIC_API_KEY);
-  const client = useLlm ? new Anthropic() : undefined;
+  const cache = options.cache ? await options.cache.load() : {};
+  const envKey = typeof process !== "undefined" && Boolean(process.env?.ANTHROPIC_API_KEY);
+  const useLlm = options.useLlm ?? Boolean(options.client || envKey);
+  const client = useLlm ? options.client ?? new Anthropic() : undefined;
   const otherNpcs = world.npcs.map((n) => n.name);
 
   let cacheDirty = false;
@@ -112,7 +118,7 @@ export async function enrichWorldDialogue(world: World, cv: CV, options: EnrichO
     }),
   );
 
-  if (cacheDirty) await writeFile(cachePath, JSON.stringify(cache, null, 2) + "\n");
+  if (cacheDirty && options.cache) await options.cache.save(cache);
   return { ...world, npcs };
 }
 
@@ -165,16 +171,12 @@ function findEntry(cv: CV, npc: NPC): unknown {
 }
 
 function hashKey(npc: NPC, entry: unknown): string {
-  return createHash("sha256")
-    .update(JSON.stringify({ v: PROMPT_VERSION, model: MODEL, name: npc.name, entry }))
-    .digest("hex")
-    .slice(0, 16);
-}
-
-async function loadCache(path: string): Promise<Cache> {
-  try {
-    return JSON.parse(await readFile(path, "utf8")) as Cache;
-  } catch {
-    return {};
+  // FNV-1a over the JSON; only needs to be stable, not cryptographic.
+  const text = JSON.stringify({ v: PROMPT_VERSION, model: MODEL, name: npc.name, entry });
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
   }
+  return (h >>> 0).toString(16).padStart(8, "0") + text.length.toString(16);
 }

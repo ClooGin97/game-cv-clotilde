@@ -13,7 +13,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 import { extname, join, normalize } from "node:path";
 import { parseCv } from "@game-cv/parser";
-import { enrichWorldDialogue, generateWorld } from "@game-cv/worldgen";
+import { enrichWorldDialogue, fileCache, generateWorld } from "@game-cv/worldgen";
 
 try {
   process.loadEnvFile(".env");
@@ -60,7 +60,7 @@ async function handleParse(req: IncomingMessage, res: ServerResponse): Promise<v
   console.log(`parsing ${sourceFile} (${bytes.length} bytes)`);
 
   const cv = await withRetry(() => parseCv(bytes, { sourceFile }), 2);
-  const world = await enrichWorldDialogue(generateWorld(cv), cv, { cachePath: join(WORLDS_DIR, "dialogue-cache.json"), log: console.log });
+  const world = await enrichWorldDialogue(generateWorld(cv), cv, { cache: fileCache(join(WORLDS_DIR, "dialogue-cache.json")), log: console.log });
 
   const id = randomBytes(6).toString("hex");
   await writeFile(join(WORLDS_DIR, `${id}.json`), JSON.stringify(world));
