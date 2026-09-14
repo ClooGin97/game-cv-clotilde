@@ -1,5 +1,5 @@
 import type { Dialogue, NPC } from "@game-cv/schema";
-import { formatRange, list } from "./format.ts";
+import { article, formatRange, list } from "./format.ts";
 import { UNPLACED, type NpcModule } from "./types.ts";
 
 /** One NPC per project — "Ada, who built the storage layer for Tinyco". */
@@ -55,7 +55,3 @@ export const projectsModule: NpcModule = {
     });
   },
 };
-
-function article(word: string): string {
-  return /^[aeiou]/i.test(word) ? "an" : "a";
-}

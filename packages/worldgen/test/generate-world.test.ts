@@ -3,6 +3,7 @@
  * fixture, so `node --test` works with no dependencies installed.
  */
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { CV } from "@game-cv/schema";
 import { sampleCv } from "../../../fixtures/sample-cv.ts";
@@ -81,6 +82,24 @@ test("gives a stop only to sections that produced NPCs", () => {
   assert.ok(world.npcs.every((npc) => npc.source.section === "education" || npc.source.section === "skills"));
 });
 
+test("puts every populated CV section into the world", () => {
+  // Guards against a section being added to the CV schema with no module to render it:
+  // entries would otherwise be parsed and then silently dropped on the way to the game.
+  for (const cv of [sampleCv, ...realSamples()]) {
+    const world = generateWorld(cv);
+    const rendered = new Set(world.npcs.map((npc) => npc.source.section));
+
+    for (const section of POPULATED_SECTIONS) {
+      const entries = cv[section];
+      if (!entries?.length) continue;
+      assert.ok(
+        rendered.has(section),
+        `${cv.meta.name}: ${entries.length} ${section} entr${entries.length === 1 ? "y" : "ies"} never reach the game`,
+      );
+    }
+  }
+});
+
 test("gives a section the same ground tile id whichever other sections exist", () => {
   const full = groundTilesBySection(generateWorld(sampleCv));
   const sparse = groundTilesBySection(generateWorld({ ...sampleCv, education: [], projects: [] }));
@@ -114,6 +133,26 @@ test("emits layers and collision at the declared map size", () => {
   assert.equal(map.collision.length, map.height);
   for (const row of map.collision) assert.equal(row.length, map.width);
 });
+
+/** Every CV section that holds a list of entries an NPC could be built from. */
+const POPULATED_SECTIONS = [
+  "education",
+  "experience",
+  "projects",
+  "skills",
+  "awards",
+  "publications",
+  "talks",
+  "volunteering",
+] as const satisfies readonly (keyof CV)[];
+
+/** The real parsed CVs in samples/, which exercise sections the fixture leaves empty. */
+function realSamples(): CV[] {
+  const dir = new URL("../../../samples/", import.meta.url);
+  return readdirSync(dir)
+    .filter((file) => file.endsWith(".json"))
+    .map((file) => JSON.parse(readFileSync(new URL(file, dir), "utf8")) as CV);
+}
 
 /** Marks every tile the player can walk to from the spawn point. */
 function floodFill(world: ReturnType<typeof generateWorld>): (x: number, y: number) => boolean {

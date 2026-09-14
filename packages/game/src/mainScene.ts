@@ -16,6 +16,9 @@ const TILE_COLORS: Record<number, number> = {
   12: 0xa9a4b8, // capital city — projects
   13: 0x8cc46a, // park — skills
   14: 0xc2b8a3, // monument — awards
+  15: 0xb8a6c9, // library — publications
+  16: 0xd79b6a, // amphitheatre — talks
+  17: 0x9ec7a8, // village — volunteering
 };
 const DEFAULT_TILE_COLOR = 0x444444;
 

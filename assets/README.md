@@ -16,9 +16,12 @@ Generated worlds currently set `map.tileset: "placeholder"` and `map.tileSize: 3
 | `builder` | the CV owner at a project | projects stop |
 | `librarian` | the CV owner talking about a skill group | skills stop |
 | `champion` | the CV owner with an award | awards stop |
+| `researcher` | the CV owner with a paper | publications stop |
+| `speaker` | the CV owner giving a talk | talks stop |
+| `volunteer` | the CV owner volunteering | volunteering stop |
 
-All six are the same person at different points in their life, so one character sheet with
-different outfits reads better than six unrelated characters.
+All nine are the same person at different points in their life, so one character sheet with
+different outfits reads better than nine unrelated characters.
 
 ## Tile ids
 
@@ -37,9 +40,15 @@ those and only adds new ids for the per-theme stops.
 | 12 | `capital-city` stop — projects | yes |
 | 13 | `park` stop — skills | yes |
 | 14 | `monument` stop — awards | yes |
+| 15 | `library` stop — publications | yes |
+| 16 | `amphitheatre` stop — talks | yes |
+| 17 | `village` stop — volunteering | yes |
 
-New sections get the next id up. Each stop also carries `area.theme` (the names in the table) and
-a human label, so the engine can pick a tileset from either the id or the theme string.
+New sections get the next id up, so modules are **appended** to the list in
+`packages/worldgen/src/index.ts`, never inserted — inserting would shift every later id.
+
+Each stop also carries `area.theme` (the names in the table) and a human label, so the engine can
+pick a tileset from either the id or the theme string.
 
 ## Layers
 
@@ -50,17 +59,16 @@ is drawn above the ground yet.
 
 - The engine draws NPCs as coloured circles and **ignores `npc.sprite` entirely** today, so the
   sprite keys above are a contract for the art pack, not something the game reads yet.
-- The engine renders tiles via `TILE_COLORS` in `packages/game/src/mainScene.ts`. Stop ids 10-14
+- The engine renders tiles via `TILE_COLORS` in `packages/game/src/mainScene.ts`. Stop ids 10-17
   were added there so each theme is a distinct colour; swap that table for a real tileset later.
 - `world.interactables` is in the schema but nothing emits it and the engine does not render it.
   Awards are therefore NPCs. If the engine adds support, awards could become a trophy case.
 - `packages/game/public/world.json` is still the hand-written sample (themes `campus`/`office`,
   old tile ids). Regenerate it from `generateWorld` to see the real output in the game.
 
-## Sections with no NPC module yet
+## Every CV section is covered
 
-`publications`, `talks` and `volunteering` are in the CV schema and the parser fills them in, but
-worldgen has no module for them, so those entries never reach the game. On
-`samples/daisy-hollman-cv.json` that silently drops 5 publications, 2 talks and 2 volunteering
-entries — the world comes out as just Beach and Mountain Town. Worth three more modules before
-any demo on a real CV.
+All eight sections the parser fills in now have a module, so nothing parsed is dropped on the way
+to the game. A test (`puts every populated CV section into the world`) runs against the real CVs in
+`samples/` and fails if a future schema section arrives without a module.
+
