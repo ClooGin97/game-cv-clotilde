@@ -3,15 +3,22 @@ import { educationModule } from "./modules/education.ts";
 import { experienceModule } from "./modules/experience.ts";
 import { projectsModule } from "./modules/projects.ts";
 import { skillsModule } from "./modules/skills.ts";
+import { awardsModule } from "./modules/awards.ts";
 import type { ModuleContext, NpcModule } from "./modules/types.ts";
 import { layoutStops, type Stop } from "./layout.ts";
 import { createRandom } from "./random.ts";
 
 export type { ModuleContext, NpcModule } from "./modules/types.ts";
-export { educationModule, experienceModule, projectsModule, skillsModule };
+export { educationModule, experienceModule, projectsModule, skillsModule, awardsModule };
 
 /** Register new section modules here. Order = order of stops along the train line. */
-export const modules: NpcModule[] = [educationModule, experienceModule, projectsModule, skillsModule];
+export const modules: NpcModule[] = [
+  educationModule,
+  experienceModule,
+  projectsModule,
+  skillsModule,
+  awardsModule,
+];
 
 /**
  * Turn a parsed CV into a playable world.
