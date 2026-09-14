@@ -26,8 +26,8 @@ export interface Rect {
 }
 
 /**
- * A rectangular region of the map with a theme, e.g. the "campus" area where
- * education NPCs live, or the "office park" where experience NPCs live.
+ * A rectangular region of the map with a theme, e.g. a "beach" stop for education
+ * NPCs, or a "mountain" stop for experience NPCs.
  * Purely decorative/organisational; the engine may draw a label when the player enters.
  */
 export interface Area {
@@ -36,7 +36,7 @@ export interface Area {
   /** Which CV section this area represents, if any. */
   section?: CVSection;
   bounds: Rect;
-  /** Optional theme hint for the tileset, e.g. "campus", "office", "park". */
+  /** Optional theme hint for the tileset, e.g. "beach", "mountain", "capital-city". */
   theme?: string;
 }
 
