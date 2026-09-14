@@ -61,6 +61,13 @@ npm run fixtures      # regenerates fixtures/*.json from fixtures/*.ts
 Node 20+ (we use Node's built-in TypeScript type-stripping for scripts, so no build step for the
 shared packages). Each package's README says how to set up anything extra it needs.
 
+## Art
+
+Tiles and sprites live in [`assets/`](assets/) — Kenney's
+[Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon), CC0. `world.json` refers to them by key,
+never by path; [`assets/README.md`](assets/README.md) is the legend of tile ids and sprite keys,
+and [`assets/asset-pack.json`](assets/asset-pack.json) is the same thing for the engine to load.
+
 ## Conventions
 
 - **Branches:** one per person or feature; PRs into `main`. Keep `main` building — the deploy

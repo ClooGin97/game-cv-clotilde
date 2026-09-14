@@ -1,0 +1,23 @@
+{
+  "tilesets": {
+    "tiny-dungeon": {
+      "image": "tiny-dungeon/Tilemap/tilemap_packed.png",
+      "tileSize": 16,
+      "columns": 12,
+      "rows": 11,
+      "frames": 132,
+      "tiles": {
+        "1": 48,
+        "2": 24,
+        "3": 40,
+        "4": 0,
+        "5": 64
+      }
+    }
+  },
+  "sprites": {
+    "player": { "tileset": "tiny-dungeon", "frame": 97 },
+    "student": { "tileset": "tiny-dungeon", "frame": 85 },
+    "engineer": { "tileset": "tiny-dungeon", "frame": 111 }
+  }
+}
