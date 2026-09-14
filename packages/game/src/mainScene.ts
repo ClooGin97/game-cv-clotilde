@@ -217,7 +217,7 @@ export class MainScene extends Phaser.Scene {
       const npcX = npc.position.x * tileSize + tileSize / 2;
       const npcY = npc.position.y * tileSize + tileSize / 2;
       const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, npcX, npcY);
-      hintText.setPosition(sprite.x, sprite.y - tileSize * 0.7).setVisible(dist < tileSize * 4);
+      hintText.setPosition(sprite.x, sprite.y - tileSize * 0.7).setVisible(Boolean(npc.hint) && dist < tileSize * 4);
       if (dist < tileSize * TALK_DISTANCE_TILES && dist < nearestDist) {
         nearest = npc;
         nearestDist = dist;
