@@ -4,7 +4,7 @@ Turn a CV into a 2D top-down game. Visitors to your personal site walk around a 
 talk to versions of you — *Daisy from college* tells them your major and GPA, *Daisy from Google*
 tells them what you built there and when. Works for anyone's resume, not just ours.
 
-**Play it:** https://daisyh.dev/game/ (Daisy's CV, static build). The upload flow runs locally with `npm run web`.
+**Try it:** https://game-cv.thewholedaisy.workers.dev (upload any CV; Cloudflare Worker, key held as a secret). Daisy's world is also at https://daisyh.dev/game/.
 
 ## How it works
 
