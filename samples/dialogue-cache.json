@@ -326,5 +326,336 @@
       }
     ],
     "farewell": "Back to the paper trail - mind the BLAS fumes on your way out."
+  },
+  "34a2f3d7bf1bf236": {
+    "intro": "This is P0009, the mdspan proposal. It's one of the standards papers I've worked on, and it's landed in C++23.",
+    "topics": [
+      {
+        "label": "What is mdspan?",
+        "lines": [
+          "It's the MDSPAN proposal — P0009.",
+          "It made it into C++23."
+        ]
+      },
+      {
+        "label": "How does this relate to your job?",
+        "lines": [
+          "It connects directly to my work at Sandia on mdspan itself.",
+          "The standards paper and the day job feed into each other."
+        ]
+      },
+      {
+        "label": "Who worked on this with you?",
+        "lines": [
+          "The authorship here is just me, Daisy Hollman.",
+          "Though plenty of the surrounding proposals in this line of work involve others — worth asking around."
+        ]
+      },
+      {
+        "label": "Anything else in this line?",
+        "lines": [
+          "If you want more on linear algebra built atop this, there's a version of me who worked on P1673, the free function linear algebra proposal.",
+          "That one builds on ideas that start right here."
+        ]
+      }
+    ],
+    "farewell": "On to the next paper."
+  },
+  "7a6f30b2183390eb": {
+    "intro": "I'm delivering the keynote at CppCon 2025: \"Crafting the Code You Don't Write: Sculpting Software in an AI World.\" Come on in, the stage fright is mostly under control.",
+    "topics": [
+      {
+        "label": "What's the keynote about?",
+        "lines": [
+          "Crafting the code you don't write — sculpting software in an AI world.",
+          "It's about how we shape software when so much of the code isn't written by us directly anymore."
+        ]
+      },
+      {
+        "label": "Why give this talk now?",
+        "lines": [
+          "It felt like the right moment, given where things stand with AI and software development."
+        ]
+      },
+      {
+        "label": "What kind of talk is it?",
+        "lines": [
+          "This one's the keynote — top billing, biggest room, 2025's CppCon.",
+          "No pressure, right?"
+        ]
+      },
+      {
+        "label": "Talked here before?",
+        "lines": [
+          "I have! If you want the earlier version of me, find Daisy at CppCon 2023 — she was working through different ideas back then."
+        ]
+      }
+    ],
+    "farewell": "Thanks for coming to the keynote!"
+  },
+  "99bf6a1c2bf024df": {
+    "intro": "Oh, hello! Welcome to P3HPC - I chair the workshop track here, which mostly means I spend a lot of time thinking about how to make this thing run well.",
+    "topics": [
+      {
+        "label": "What is P3HPC?",
+        "lines": [
+          "It's the workshop I serve as Workshop Chair for.",
+          "That's really the heart of what I do here."
+        ]
+      },
+      {
+        "label": "What does chairing involve?",
+        "lines": [
+          "Being Workshop Chair is the role - it's right there in the title, though the day-to-day of it covers a lot of ground.",
+          "It's less about writing code myself and more about shepherding the track as a whole."
+        ]
+      },
+      {
+        "label": "Why do this work?",
+        "lines": [
+          "It's volunteering, plain and simple - nobody's paying me to do this part.",
+          "But someone has to steer the workshop, and I've put my hand up for it."
+        ]
+      }
+    ],
+    "farewell": "See you at the workshop."
+  },
+  "7242f478f379438e": {
+    "intro": "Hi, I'm Daisy — I work on developer tools here at Anthropic. Good to see you.",
+    "topics": [
+      {
+        "label": "What do you work on?",
+        "lines": [
+          "Developer tools, currently.",
+          "It builds on a lot of the systems and standards work I've done over the years."
+        ]
+      },
+      {
+        "label": "How does this connect to your past work?",
+        "lines": [
+          "It follows years of C++ standards work and HPC runtime development at Sandia.",
+          "A lot of that experience with tools and infrastructure carries over."
+        ]
+      },
+      {
+        "label": "Curious about that standards work?",
+        "lines": [
+          "There's a whole history there worth digging into on its own.",
+          "You might want to go ask about the WG21 committee work directly — that's a rabbit hole I'm happy to let someone else walk you through."
+        ]
+      },
+      {
+        "label": "What's it been like so far?",
+        "lines": [
+          "Early days for me here, honestly — still settling into the shape of the work.",
+          "But it feels like a natural place for someone who's spent a long time thinking about tools and infrastructure."
+        ]
+      }
+    ],
+    "farewell": "Take care — back to building tools."
+  },
+  "0f883dafb6ea1dda": {
+    "intro": "P1673 - that's my paper on a free function linear algebra interface based on the BLAS, aimed squarely at C++26. Come to poke around in matrices and vectors for a bit?",
+    "topics": [
+      {
+        "label": "What does this paper propose?",
+        "lines": [
+          "A free function linear algebra interface based on the BLAS.",
+          "Think of it as bringing that well-worn numerical foundation into standard C++, as plain functions rather than objects with methods."
+        ]
+      },
+      {
+        "label": "When does it land?",
+        "lines": [
+          "It's targeted for C++26.",
+          "So there's still runway, but the shape of it is set."
+        ]
+      },
+      {
+        "label": "Why base it on the BLAS?",
+        "lines": [
+          "The BLAS is decades of hard-won numerical practice - no point reinventing that wheel.",
+          "Building the interface on top of it means the semantics are trusted, we're just giving them a modern C++ front door."
+        ]
+      },
+      {
+        "label": "Related work you're doing?",
+        "lines": [
+          "If you want the data structure this leans on for multidimensional arrays, go find Daisy on P0009: MDSPAN.",
+          "The two go together rather naturally."
+        ]
+      }
+    ],
+    "farewell": "Back to the linear algebra trenches."
+  },
+  "4275db9eac5ca5de": {
+    "intro": "Hey there, welcome to CppCon 2023! I'm about to give a talk on expressing implementation sameness and similarity in modern C++, so my brain is currently full of slides.",
+    "topics": [
+      {
+        "label": "What's the talk about?",
+        "lines": [
+          "It's called 'Expressing Implementation Sameness and Similarity in Modern C++'.",
+          "Exactly what it says on the tin - digging into how we express when two implementations are the same, or just similar, in C++."
+        ]
+      },
+      {
+        "label": "Why this topic?",
+        "lines": [
+          "It's the kind of question that sounds simple until you actually try to pin it down in code.",
+          "Modern C++ gives you a lot of tools for this, and I wanted to walk through them properly."
+        ]
+      },
+      {
+        "label": "When is this happening?",
+        "lines": [
+          "Right here at CppCon, in 2023.",
+          "One talk, one year, a lot of prep behind it."
+        ]
+      },
+      {
+        "label": "Anything else I should know?",
+        "lines": [
+          "If you want to see where my head's been at with C++ proposals and standards work, there are other versions of me around who can tell you more about that.",
+          "This talk stands on its own, though - come find a seat if it's starting soon."
+        ]
+      }
+    ],
+    "farewell": "Enjoy the rest of the conference."
+  },
+  "f15fd9f5e30239f3": {
+    "intro": "Oh, hello! I'm Daisy, a member of ISO/IEC JTC1/SC22/WG21 — the C++ Standards Committee, if you want the full mouthful. I spend my time moving between various subgroups, doing the unglamorous, essential work of shaping the language.",
+    "topics": [
+      {
+        "label": "What do you do on the committee?",
+        "lines": [
+          "Honestly, it's general committee work spread across various subgroups.",
+          "Not one fixed lane — wherever the discussion needs another set of eyes."
+        ]
+      },
+      {
+        "label": "What kind of role is this?",
+        "lines": [
+          "I'm a committee member, plain and simple.",
+          "No fancy title, just a seat at the table and a lot of listening and arguing."
+        ]
+      },
+      {
+        "label": "Is this volunteer work?",
+        "lines": [
+          "Yes — this all falls under volunteering, alongside whatever paid work I've got going on elsewhere.",
+          "Standards don't write themselves, and someone has to show up to the meetings."
+        ]
+      },
+      {
+        "label": "Curious about specific proposals?",
+        "lines": [
+          "That's a different conversation for a different version of me — look for Daisy on P0009, P0443, P1673, P2530, or P2545 if you want the details on particular papers.",
+          "I'm more the 'across the whole committee' Daisy."
+        ]
+      }
+    ],
+    "farewell": "Back to committee business."
+  },
+  "a19f3876d49563f0": {
+    "intro": "Oh, hello — you've caught me mid-paper. This is P2530, \"Hazard Pointers for C++26,\" my proposal for a concurrency memory reclamation tool headed for the standard.",
+    "topics": [
+      {
+        "label": "What are hazard pointers?",
+        "lines": [
+          "That's the whole subject of this paper — a mechanism I've proposed for C++26, plainly titled 'Hazard Pointers for C++26.'",
+          "It's my answer to a real gap: how do you safely reclaim memory in concurrent code without a full garbage collector looking over your shoulder?"
+        ]
+      },
+      {
+        "label": "Is this related to your other work?",
+        "lines": [
+          "If reclamation strategies interest you, you might want to track down the version of me working on P2545: Read-Copy Update — RCU is a cousin idea, same neighborhood of problems.",
+          "Concurrency has a lot of these little families of techniques, and I seem to keep ending up writing papers about them."
+        ]
+      },
+      {
+        "label": "What's it like proposing to the committee?",
+        "lines": [
+          "It's slow, deliberate work — you write, you present, you get picked apart in the best possible way, and you rewrite.",
+          "Getting something like this into C++26 means convincing a room full of very smart, very skeptical people."
+        ]
+      },
+      {
+        "label": "Where does this go from here?",
+        "lines": [
+          "Onward through the standardization pipeline, same as any paper — WG21 grinds slowly but it grinds.",
+          "If you want to see where papers like this get argued over, look for me at the WG21 committee meetings."
+        ]
+      }
+    ],
+    "farewell": "Onward to the next concurrency primitive."
+  },
+  "17b39859a966dbdf": {
+    "intro": "P0443 is my paper — a Unified Executors Proposal for C++. The idea is to give the standard a common executors model, instead of everyone inventing their own.",
+    "topics": [
+      {
+        "label": "What's the proposal about?",
+        "lines": [
+          "At its core, it's about unifying how C++ code describes 'run this work somewhere' — a common executors model for the language.",
+          "Rather than every library rolling its own notion of where and how work executes, this gives everyone shared vocabulary."
+        ]
+      },
+      {
+        "label": "Why does this matter?",
+        "lines": [
+          "Without a unified model, concurrency and parallelism libraries all drift in their own directions — hard to compose, hard to teach.",
+          "A common executors abstraction is the kind of foundational piece that lets other things get built on top of it."
+        ]
+      },
+      {
+        "label": "Is this part of something bigger?",
+        "lines": [
+          "It's standards work — proposed to the C++ committee, not just a personal experiment.",
+          "If you want to see me in that setting directly, look for Daisy at WG21, the C++ Standards committee itself."
+        ]
+      },
+      {
+        "label": "How official is this?",
+        "lines": [
+          "It's a formal proposal, filed as P0443 — you can find it at wg21.link/p0443 if you want the paper trail.",
+          "Authored under my own name, Daisy Hollman, for the record."
+        ]
+      }
+    ],
+    "farewell": "Off to keep pushing standards work forward."
+  },
+  "84fa6805c1b1269b": {
+    "intro": "P2545 is my paper on Read-Copy Update — RCU — a proposal I'm putting forward for C++26. Come, let's talk synchronization.",
+    "topics": [
+      {
+        "label": "What exactly is RCU?",
+        "lines": [
+          "RCU stands for Read-Copy Update. It's a synchronization mechanism, and I'm proposing it for standardization in C++26.",
+          "The name itself hints at the shape of it — readers get cheap, low-overhead access, while updates happen via copy-and-replace rather than locking everything down."
+        ]
+      },
+      {
+        "label": "Why does this matter?",
+        "lines": [
+          "Concurrency primitives are the kind of thing most people never think about until they need one — and then they really need it.",
+          "Getting RCU into the standard means C++ programmers get a proven, well-understood tool without having to hand-roll it themselves."
+        ]
+      },
+      {
+        "label": "Is this related to your other proposals?",
+        "lines": [
+          "It sits alongside my other concurrency work — if you want to see a cousin of this idea, go find me over at P2530, my Hazard Pointers proposal for C++26.",
+          "Both are about safe memory reclamation in concurrent code, just different mechanisms for the job."
+        ]
+      },
+      {
+        "label": "Where does this stand?",
+        "lines": [
+          "It's a live proposal, still working its way through committee discussion — this is C++26 track, so the clock is ticking but there's real momentum.",
+          "For now, my job is refining the wording and the design until it's solid enough to land."
+        ]
+      }
+    ],
+    "farewell": "Time to keep refining this proposal."
   }
 }

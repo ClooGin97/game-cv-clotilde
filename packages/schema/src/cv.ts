@@ -45,6 +45,19 @@ export interface CVMeta {
   parser?: string;
 }
 
+/**
+ * Dialogue for the NPC that represents one entry, written by the parser's model in the same
+ * call that extracts the CV (so it can see the whole document). Worldgen turns this into a
+ * dialogue graph; the player can ask about each topic once and the conversation then ends.
+ */
+export interface NpcDialogue {
+  /** 2–3 sentences greeting the player, in character as the person at that time. */
+  intro: string;
+  /** 3–5 things the player can ask about; each answer is 1–3 lines shown in sequence. */
+  topics: { label: string; lines: string[] }[];
+  farewell: string;
+}
+
 interface BaseEntry {
   /** Stable, unique within the document. Convention: "<section>-<n>", e.g. "experience-2". */
   id: string;
@@ -54,6 +67,7 @@ interface BaseEntry {
   location?: string;
   /** Bullet points exactly as they appear (lightly cleaned). */
   highlights?: string[];
+  dialogue?: NpcDialogue;
 }
 
 export interface Education extends BaseEntry {
@@ -90,6 +104,7 @@ export interface SkillGroup {
   /** e.g. "Languages", "Frameworks", "Tools". */
   category: string;
   skills: string[];
+  dialogue?: NpcDialogue;
 }
 
 export interface Award extends BaseEntry {

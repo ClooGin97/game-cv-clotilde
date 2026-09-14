@@ -2,7 +2,7 @@
  * RawCv (what the model produced) -> CV (the shared contract).
  * Strips nulls, drops empty arrays, assigns stable ids, converts "present" to null end dates.
  */
-import type { CV, CVSection } from "@game-cv/schema";
+import type { CV, CVSection, NpcDialogue } from "@game-cv/schema";
 import type { RawCv } from "./schema.ts";
 
 const opt = <T>(v: T | null): T | undefined => (v === null || v === "" ? undefined : v);
@@ -23,12 +23,28 @@ function present<T, K extends keyof T>(items: T[], key: K): (T & Record<K, NonNu
 
 const id = (section: CVSection, i: number) => `${section}-${i + 1}`;
 
-type RawBase = { startDate: string | null; endDate: string | null; location: string | null; highlights: string[] };
+type RawDialogue = { intro: string; topics: { label: string; lines: string[] | string }[]; farewell: string };
+function dialogue(d: RawDialogue | null | undefined): NpcDialogue | undefined {
+  if (!d || !d.intro) return undefined;
+  const topics = d.topics
+    .map((t) => ({ label: t.label, lines: typeof t.lines === "string" ? [t.lines] : t.lines.filter(Boolean) }))
+    .filter((t) => t.label && t.lines.length);
+  return { intro: d.intro, topics, farewell: d.farewell || "See you around!" };
+}
+
+type RawBase = {
+  startDate: string | null;
+  endDate: string | null;
+  location: string | null;
+  highlights: string[];
+  dialogue: RawDialogue;
+};
 const base = (e: RawBase) => ({
   startDate: opt(e.startDate),
   endDate: endDate(e.endDate),
   location: opt(e.location),
   highlights: list(e.highlights),
+  dialogue: dialogue(e.dialogue),
 });
 
 export function toCv(raw: RawCv, meta: { sourceFile?: string; parser: string }): CV {
@@ -82,7 +98,7 @@ export function toCv(raw: RawCv, meta: { sourceFile?: string; parser: string }):
     })),
     skills: raw.skills
       .filter((s) => s.skills.length)
-      .map((s, i) => ({ id: id("skills", i), category: s.category, skills: s.skills })),
+      .map((s, i) => ({ id: id("skills", i), category: s.category, skills: s.skills, dialogue: dialogue(s.dialogue) })),
     awards: some(
       raw.awards.map((e, i) => ({
         id: id("awards", i),

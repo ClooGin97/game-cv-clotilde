@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * gen-world <cv.json> [world.json] [--no-llm]
- * Writes world.json to the second arg or stdout. With ANTHROPIC_API_KEY set (or in .env),
- * NPC dialogue is written by Claude Sonnet and cached in samples/dialogue-cache.json.
+ * Writes world.json to the second arg or stdout. NPC dialogue comes from cv.json (the parser
+ * writes it); with ANTHROPIC_API_KEY set, entries with thin dialogue get a dedicated Claude
+ * Sonnet call (cached in samples/dialogue-cache.json). --no-llm skips that.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { enrichWorldDialogue } from "./dialogue/enrich.ts";
