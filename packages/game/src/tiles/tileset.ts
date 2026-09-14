@@ -117,6 +117,10 @@ export const THEME_GROUND: Record<string, GroundKind> = {
   mountain: "stone",
   "capital-city": "cobble",
   park: "grass",
+  monument: "stone",
+  library: "planks",
+  amphitheatre: "cobble",
+  village: "dirt",
   campus: "grass",
   office: "planks",
 };
