@@ -1,17 +1,7 @@
 import Phaser from "phaser";
 import type { World, NPC } from "@game-cv/schema";
 import { DialogueBox } from "./dialogueBox.ts";
-
-// Placeholder colours per tile id, until a real tileset exists.
-// 0 = empty (rendered as nothing).
-const TILE_COLORS: Record<number, number> = {
-  1: 0x6ab150, // grass
-  2: 0x8a5a3b, // dirt path
-  3: 0x3b6ea5, // water / border
-  4: 0x9aa0a6, // pavement
-  5: 0xb08d57, // building floor
-};
-const DEFAULT_TILE_COLOR = 0x444444;
+import { preloadTiles, renderMap } from "./tiles/renderMap.ts";
 
 const PLAYER_SPEED = 140;
 const TALK_DISTANCE_TILES = 1.5;
@@ -37,26 +27,16 @@ export class MainScene extends Phaser.Scene {
     this.dialogueBox = dialogueBox;
   }
 
+  preload(): void {
+    preloadTiles(this);
+  }
+
   create(): void {
     const { map } = this.world;
     const tileSize = map.tileSize;
 
-    // Draw tile layers as coloured rectangles (no tileset image yet).
-    for (const layer of map.layers) {
-      for (let y = 0; y < layer.data.length; y++) {
-        const row = layer.data[y];
-        for (let x = 0; x < row.length; x++) {
-          const id = row[x];
-          if (id === 0) continue;
-          const color = TILE_COLORS[id] ?? DEFAULT_TILE_COLOR;
-          const alpha = layer.name === "ground" ? 1 : 0.6;
-          this.add
-            .rectangle(x * tileSize, y * tileSize, tileSize, tileSize, color, alpha)
-            .setOrigin(0, 0)
-            .setStrokeStyle(1, 0x000000, 0.08);
-        }
-      }
-    }
+    // Tile layers (ground, shorelines, decoration) from the pixel-art tileset.
+    renderMap(this, this.world);
 
     // Area labels (shown when the player walks in, not drawn permanently).
     this.areaLabelText = this.add
