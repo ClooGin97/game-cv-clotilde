@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>game-cv</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Sans:wght@400;600&display=swap" />
+  <style>
+    :root { --ink: #0b0c14; --panel: #161a2b; --edge: #2b3346; --text: #e7eaf2; --muted: #8d96ac; --accent: #f4d35e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ink); color: var(--text); font-family: "IBM Plex Sans", system-ui, sans-serif; line-height: 1.55; }
+    .page { max-width: 820px; margin: 0 auto; padding: 56px 20px 80px; display: flex; flex-direction: column; gap: 40px; }
+    h1 { font-family: "Press Start 2P", monospace; font-size: clamp(18px, 4vw, 28px); color: var(--accent); line-height: 1.5; margin: 0; text-shadow: 0 0 18px rgba(244,211,94,.35); }
+    h2 { font-family: "Press Start 2P", monospace; font-size: 13px; margin: 0 0 12px; }
+    p { margin: 0; max-width: 60ch; }
+    .muted { color: var(--muted); }
+    .flow { font-family: monospace; color: var(--muted); font-size: 13px; }
+    .flow b { color: var(--accent); font-weight: 400; }
+    .panel { background: var(--panel); border: 2px solid var(--edge); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .drop { border: 2px dashed var(--edge); border-radius: 6px; padding: 28px; text-align: center; cursor: pointer; transition: border-color .15s; }
+    .drop:hover, .drop.over { border-color: var(--accent); }
+    .drop input { display: none; }
+    button, .btn { font-family: "Press Start 2P", monospace; font-size: 11px; color: #111; background: var(--accent); border: 0; border-radius: 4px; padding: 12px 16px; cursor: pointer; text-decoration: none; display: inline-block; }
+    button:disabled { opacity: .5; cursor: wait; }
+    #status { font-family: monospace; font-size: 13px; color: var(--muted); min-height: 1.4em; white-space: pre-line; }
+    #status.error { color: #ff7b7b; }
+    iframe { width: 100%; aspect-ratio: 16 / 9; border: 2px solid var(--edge); border-radius: 6px; background: #000; display: none; }
+    footer { color: var(--muted); font-size: 12px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header style="display:flex;flex-direction:column;gap:14px">
+      <h1>Play someone's résumé.</h1>
+      <p>Upload a CV and get a little top-down world. Walk around, talk to the versions of that person from each job, degree, paper and talk, and learn what they did. Every NPC only says things that are actually in the CV.</p>
+      <p class="flow">resume.pdf <b>→</b> cv.json <b>→</b> world.json <b>→</b> playable world</p>
+    </header>
+
+    <section class="panel">
+      <h2>Upload a CV</h2>
+      <p class="muted">PDF, HTML, Markdown or plain text. Parsing takes about a minute; the résumé is sent to Claude Sonnet to be read and turned into dialogue.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".pdf,.html,.htm,.md,.txt,application/pdf,text/html,text/plain" />
+        <span id="dropText">Drop a résumé here or click to choose</span>
+      </label>
+      <div><button id="go" disabled>Build my world</button></div>
+      <div id="status"></div>
+      <iframe id="game" allow="fullscreen"></iframe>
+    </section>
+
+    <section class="panel">
+      <h2>Or try a demo</h2>
+      <p class="muted">Two worlds already built: a real CV and a fictional one.</p>
+      <p><a class="btn" href="/play?world=/daisy.json">Daisy's world</a> &nbsp; <a class="btn" href="/play?world=/world.json">Ada's world</a></p>
+    </section>
+
+    <footer>made with game-cv · arrows or WASD to move · space to talk</footer>
+  </main>
+
+  <script>
+    const file = document.getElementById("file");
+    const drop = document.getElementById("drop");
+    const dropText = document.getElementById("dropText");
+    const go = document.getElementById("go");
+    const status = document.getElementById("status");
+    const game = document.getElementById("game");
+    let chosen = null;
+
+    const pick = (f) => { chosen = f; dropText.textContent = f ? f.name : "Drop a résumé here or click to choose"; go.disabled = !f; };
+    file.addEventListener("change", () => pick(file.files[0] || null));
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); pick(e.dataTransfer.files[0] || null); });
+
+    go.addEventListener("click", async () => {
+      if (!chosen) return;
+      go.disabled = true; status.className = ""; game.style.display = "none";
+      const started = Date.now();
+      const tick = setInterval(() => { status.textContent = `Reading the CV and writing dialogue… ${Math.round((Date.now() - started) / 1000)}s`; }, 500);
+      try {
+        const res = await fetch("/api/parse", { method: "POST", headers: { "x-filename": chosen.name, "content-type": "application/octet-stream" }, body: chosen });
+        const out = await res.json();
+        clearInterval(tick);
+        if (!res.ok) throw new Error(out.error || res.statusText);
+        status.textContent = `Built a world for ${out.name} with ${out.npcs} NPCs. Click the game and press any key.`;
+        game.src = out.play; game.style.display = "block"; game.scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        clearInterval(tick);
+        status.className = "error"; status.textContent = `Couldn't build the world: ${err.message}`;
+      } finally {
+        go.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

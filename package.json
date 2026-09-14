@@ -14,7 +14,8 @@
     "fixtures": "node fixtures/build.ts",
     "parse": "node packages/parser/src/cli.ts",
     "world": "node packages/worldgen/src/cli.ts",
-    "game": "npm run dev --workspace @game-cv/game"
+    "game": "npm run dev --workspace @game-cv/game",
+    "web": "npm run build -w @game-cv/game && node packages/web/src/server.ts"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
