@@ -57,8 +57,12 @@ is drawn above the ground yet.
 
 ## State of play
 
-- The engine draws NPCs as coloured circles and **ignores `npc.sprite` entirely** today, so the
-  sprite keys above are a contract for the art pack, not something the game reads yet.
+- **Four sprite keys have no character yet.** `CHARACTER_INDEX` in
+  `packages/game/src/characters/index.ts` covers `player`, `student`, `librarian`, `builder` and
+  `engineer`; `champion`, `researcher`, `speaker` and `volunteer` fall through to the default
+  grey-shirt character. Nothing breaks, but on `samples/daisy-hollman-cv.json` that is nine NPCs
+  across three stops sharing one look. Either add four blocks to the sheet, or map the new keys
+  onto existing blocks that read sensibly (e.g. `researcher` → the librarian).
 - The engine renders tiles via `TILE_COLORS` in `packages/game/src/mainScene.ts`. Stop ids 10-17
   were added there so each theme is a distinct colour; swap that table for a real tileset later.
 - `world.interactables` is in the schema but nothing emits it and the engine does not render it.
