@@ -9,7 +9,7 @@
       "linkedin": "https://www.linkedin.com/in/daisy-sophia-hollman-40a64225"
     },
     "sourceFile": "daisy-hollman-cv.html",
-    "parsedAt": "2026-09-14T17:47:27.358Z",
+    "parsedAt": "2026-09-14T18:20:54.668Z",
     "parser": "sonnet-structured@0.1.0/claude-sonnet-5"
   },
   "education": [
@@ -20,6 +20,38 @@
         "Thesis: Correlated electrons in chemical systems: theory and practice",
         "Advisor: Henry F. Schaefer III, Center for Computational Quantum Chemistry"
       ],
+      "dialogue": {
+        "intro": "Welcome to the Center for Computational Quantum Chemistry. I'm finishing up my PhD here at the University of Georgia, working under Professor Henry F. Schaefer III.",
+        "topics": [
+          {
+            "label": "What is your thesis about?",
+            "lines": [
+              "It's called 'Correlated electrons in chemical systems: theory and practice.'",
+              "I'm digging into how electron correlation plays out in real chemical systems, both theoretically and computationally."
+            ]
+          },
+          {
+            "label": "Who is your advisor?",
+            "lines": [
+              "Henry F. Schaefer III, at the Center for Computational Quantum Chemistry.",
+              "He's been guiding this whole research program."
+            ]
+          },
+          {
+            "label": "What year do you finish?",
+            "lines": [
+              "2013 — that's when I get my PhD."
+            ]
+          },
+          {
+            "label": "What comes after this?",
+            "lines": [
+              "I'm not entirely sure yet, but I imagine it'll take me somewhere I can keep doing serious computational work."
+            ]
+          }
+        ],
+        "farewell": "Good luck out there — mind the electron correlations."
+      },
       "institution": "University of Georgia",
       "degree": "PhD"
     }
@@ -28,8 +60,30 @@
     {
       "id": "experience-1",
       "endDate": null,
-      "organization": "Anthropic",
-      "title": "Developer tools"
+      "highlights": [
+        "Developer tools"
+      ],
+      "dialogue": {
+        "intro": "Hi, I'm Daisy — I work on developer tools here at Anthropic. Good to see you.",
+        "topics": [
+          {
+            "label": "What do you work on?",
+            "lines": [
+              "Developer tools, currently.",
+              "It builds on a lot of the systems and standards work I've done over the years."
+            ]
+          },
+          {
+            "label": "How does this connect to your past work?",
+            "lines": [
+              "It follows years of C++ standards work and HPC runtime development at Sandia.",
+              "A lot of that experience with tools and infrastructure carries over."
+            ]
+          }
+        ],
+        "farewell": "Take care — back to building tools."
+      },
+      "organization": "Anthropic"
     },
     {
       "id": "experience-2",
@@ -37,6 +91,37 @@
       "highlights": [
         "Kokkos, DARMA asynchronous many-task runtime, mdspan, C++ standards committee work."
       ],
+      "dialogue": {
+        "intro": "I'm at Sandia National Laboratories, working on Kokkos, the DARMA asynchronous many-task runtime, mdspan, and C++ standards committee work.",
+        "topics": [
+          {
+            "label": "What is Kokkos?",
+            "lines": [
+              "One of the performance-portability projects I work on here.",
+              "It's part of the broader HPC runtime ecosystem I'm involved in."
+            ]
+          },
+          {
+            "label": "What's DARMA?",
+            "lines": [
+              "The asynchronous many-task runtime I work on at Sandia."
+            ]
+          },
+          {
+            "label": "You mentioned mdspan?",
+            "lines": [
+              "Yes — that work here connects directly to the C++ standards proposal P0009, which became part of C++23."
+            ]
+          },
+          {
+            "label": "Do you do standards work too?",
+            "lines": [
+              "Yes, alongside the runtime work, I'm involved in C++ standards committee efforts."
+            ]
+          }
+        ],
+        "farewell": "Back to the runtime — take care."
+      },
       "organization": "Sandia National Laboratories",
       "technologies": [
         "Kokkos",
@@ -51,32 +136,134 @@
   "publications": [
     {
       "id": "publications-1",
-      "title": "P0009: MDSPAN [C++23]",
-      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "highlights": [
+        "MDSPAN, adopted into C++23"
+      ],
+      "dialogue": {
+        "intro": "This is P0009, the mdspan proposal. It's one of the standards papers I've worked on, and it's landed in C++23.",
+        "topics": [
+          {
+            "label": "What is mdspan?",
+            "lines": [
+              "It's the MDSPAN proposal — P0009.",
+              "It made it into C++23."
+            ]
+          },
+          {
+            "label": "How does this relate to your job?",
+            "lines": [
+              "It connects directly to my work at Sandia on mdspan itself."
+            ]
+          }
+        ],
+        "farewell": "On to the next paper."
+      },
+      "title": "P0009: MDSPAN",
+      "venue": "C++23",
+      "authors": [
+        "Daisy Hollman"
+      ],
       "url": "https://wg21.link/p0009"
     },
     {
       "id": "publications-2",
+      "highlights": [
+        "A Unified Executors Proposal for C++"
+      ],
+      "dialogue": {
+        "intro": "P0443 is my Unified Executors Proposal for C++ — an attempt to bring a common executors model to the standard.",
+        "topics": [
+          {
+            "label": "What's the proposal about?",
+            "lines": [
+              "A unified executors model for C++."
+            ]
+          }
+        ],
+        "farewell": "Off to keep pushing standards work forward."
+      },
       "title": "P0443: A Unified Executors Proposal for C++",
-      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "authors": [
+        "Daisy Hollman"
+      ],
       "url": "https://wg21.link/p0443"
     },
     {
       "id": "publications-3",
-      "title": "P1673: A free function linear algebra interface based on the BLAS [C++26]",
-      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "highlights": [
+        "A free function linear algebra interface based on the BLAS, targeted for C++26"
+      ],
+      "dialogue": {
+        "intro": "P1673 defines a free function linear algebra interface based on the BLAS. It's headed for C++26.",
+        "topics": [
+          {
+            "label": "What does this paper propose?",
+            "lines": [
+              "A free function linear algebra interface based on the BLAS."
+            ]
+          },
+          {
+            "label": "When does it land?",
+            "lines": [
+              "It's targeted for C++26."
+            ]
+          }
+        ],
+        "farewell": "Back to the linear algebra trenches."
+      },
+      "title": "P1673: A free function linear algebra interface based on the BLAS",
+      "venue": "C++26",
+      "authors": [
+        "Daisy Hollman"
+      ],
       "url": "https://wg21.link/p1673"
     },
     {
       "id": "publications-4",
-      "title": "P2530: Hazard Pointers for C++26 [C++26]",
-      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "highlights": [
+        "Hazard Pointers for C++26"
+      ],
+      "dialogue": {
+        "intro": "P2530 brings Hazard Pointers to C++26 — a concurrency memory reclamation tool.",
+        "topics": [
+          {
+            "label": "What are hazard pointers?",
+            "lines": [
+              "A mechanism I've proposed for C++26, this paper is called 'Hazard Pointers for C++26.'"
+            ]
+          }
+        ],
+        "farewell": "Onward to the next concurrency primitive."
+      },
+      "title": "P2530: Hazard Pointers for C++26",
+      "venue": "C++26",
+      "authors": [
+        "Daisy Hollman"
+      ],
       "url": "https://wg21.link/p2530"
     },
     {
       "id": "publications-5",
-      "title": "P2545: Read-Copy Update (RCU) [C++26]",
-      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "highlights": [
+        "Read-Copy Update (RCU)"
+      ],
+      "dialogue": {
+        "intro": "P2545 is my Read-Copy Update, or RCU, proposal for C++26.",
+        "topics": [
+          {
+            "label": "What is RCU?",
+            "lines": [
+              "Read-Copy Update — a synchronization mechanism I'm proposing for C++26."
+            ]
+          }
+        ],
+        "farewell": "Time to keep refining this proposal."
+      },
+      "title": "P2545: Read-Copy Update (RCU)",
+      "venue": "C++26",
+      "authors": [
+        "Daisy Hollman"
+      ],
       "url": "https://wg21.link/p2545"
     }
   ],
@@ -85,6 +272,25 @@
       "id": "talks-1",
       "startDate": "2025",
       "endDate": "2025",
+      "dialogue": {
+        "intro": "I'm delivering the keynote at CppCon 2025: 'Crafting the Code You Don't Write: Sculpting Software in an AI World.'",
+        "topics": [
+          {
+            "label": "What's the keynote about?",
+            "lines": [
+              "Crafting the code you don't write — sculpting software in an AI world.",
+              "It's about how we shape software when so much of the code isn't written by us directly anymore."
+            ]
+          },
+          {
+            "label": "Why give this talk now?",
+            "lines": [
+              "It felt like the right moment, given where things stand with AI and software development."
+            ]
+          }
+        ],
+        "farewell": "Thanks for coming to the keynote!"
+      },
       "title": "Crafting the Code You Don't Write: Sculpting Software in an AI World",
       "event": "CppCon 2025",
       "kind": "keynote"
@@ -93,6 +299,18 @@
       "id": "talks-2",
       "startDate": "2023",
       "endDate": "2023",
+      "dialogue": {
+        "intro": "I'm speaking at CppCon 2023 about expressing implementation sameness and similarity in modern C++.",
+        "topics": [
+          {
+            "label": "What's the talk about?",
+            "lines": [
+              "Expressing implementation sameness and similarity in modern C++."
+            ]
+          }
+        ],
+        "farewell": "Enjoy the rest of the conference."
+      },
       "title": "Expressing Implementation Sameness and Similarity in Modern C++",
       "event": "CppCon 2023",
       "kind": "talk"
@@ -101,27 +319,47 @@
   "volunteering": [
     {
       "id": "volunteering-1",
+      "dialogue": {
+        "intro": "I'm a member of ISO/IEC JTC1/SC22/WG21, the C++ Standards Committee, working across various subgroups.",
+        "topics": [
+          {
+            "label": "What do you do on the committee?",
+            "lines": [
+              "General committee work across subgroups on the C++ standard."
+            ]
+          }
+        ],
+        "farewell": "Back to committee business."
+      },
       "organization": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
-      "role": "Member [years, subgroups]"
+      "role": "Committee member"
     },
     {
       "id": "volunteering-2",
+      "dialogue": {
+        "intro": "I chair the workshop track for P3HPC.",
+        "topics": [
+          {
+            "label": "What is P3HPC?",
+            "lines": [
+              "It's the workshop I serve as Workshop Chair for."
+            ]
+          }
+        ],
+        "farewell": "See you at the workshop."
+      },
       "organization": "P3HPC",
       "role": "Workshop Chair"
     }
   ],
   "unclassified": [
     {
-      "heading": "Publications",
-      "text": "Google Scholar (https://scholar.google.com/citations?user=NCfA-poAAAAJ) and selected list (/publications)"
+      "heading": "Publications listing",
+      "text": "Publications available via Google Scholar (https://scholar.google.com/citations?user=NCfA-poAAAAJ) and a selected list (/publications)."
     },
     {
-      "heading": "Other links",
-      "text": "twitter: https://twitter.com/The_Whole_Daisy; scholar: https://scholar.google.com/citations?user=NCfA-poAAAAJ"
-    },
-    {
-      "heading": "Note",
-      "text": "Position between Sandia and Anthropic unclear per source document annotation."
+      "heading": "Unclear position",
+      "text": "[Position between Sandia and Anthropic?] — noted as unclear/missing in source CV."
     }
   ]
 }

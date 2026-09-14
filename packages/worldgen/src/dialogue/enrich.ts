@@ -10,11 +10,12 @@ import Anthropic from "@anthropic-ai/sdk";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { z } from "zod";
-import type { CV, NPC, World } from "@game-cv/schema";
+import type { CV, NPC, NpcDialogue, World } from "@game-cv/schema";
 import { buildDialogue, specFromSimpleDialogue, type DialogueSpec } from "./builder.ts";
 
 const MODEL = "claude-sonnet-5";
 const PROMPT_VERSION = 2;
+const MIN_TOPICS = 3;
 
 const DialogueOut = z.object({
   intro: z.string().describe("2–3 sentences. Greets the player and sets the scene, in character."),
@@ -79,6 +80,17 @@ export async function enrichWorldDialogue(world: World, cv: CV, options: EnrichO
       const entry = findEntry(cv, npc);
       const templateSpec = specFromSimpleDialogue(npc.dialogue, npc.name);
       let spec: DialogueSpec | undefined = templateSpec;
+
+      // Best case: the parser's model already wrote this entry's dialogue with the whole CV in view.
+      // In one big extraction call it tends to be thin, so anything under 3 topics gets topped up
+      // by a dedicated per-NPC call when a key is available.
+      const written = (entry as { dialogue?: NpcDialogue } | undefined)?.dialogue;
+      if (written && written.topics.length) {
+        spec = { speaker: npc.name, ...written };
+        if (written.topics.length >= MIN_TOPICS || !client) {
+          return { ...npc, dialogue: buildDialogue(spec) };
+        }
+      }
 
       if (client && entry) {
         const key = hashKey(npc, entry);

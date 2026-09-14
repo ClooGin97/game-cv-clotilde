@@ -14,11 +14,27 @@ const isoDate = z
   .describe('ISO-8601 date as written: "2019", "2019-06" or "2019-06-15". Use "present" if ongoing.')
   .nullable();
 
+export const dialogueSchema = z
+  .object({
+    intro: z.string().describe("2–3 sentences. The NPC greets the player in character, as the person at that time."),
+    topics: z
+      .array(
+        z.object({
+          label: z.string().describe("What the player asks: a short question, 3–7 words."),
+          lines: z.array(z.string()).describe("An array of 1–3 replies shown one after another, each 1–3 sentences."),
+        }),
+      )
+      .describe("3 to 5 distinct topics, each about a different aspect of this entry."),
+    farewell: z.string().describe("One short line when the player leaves."),
+  })
+  .describe("Game dialogue for the NPC representing this entry. See the dialogue rules in the system prompt.");
+
 const baseEntry = {
   startDate: isoDate,
   endDate: isoDate,
   location: str,
   highlights: strList.describe("Bullet points for this entry, lightly cleaned, in order."),
+  dialogue: dialogueSchema,
 };
 
 export const RawCvSchema = z.object({
@@ -69,6 +85,7 @@ export const RawCvSchema = z.object({
     z.object({
       category: z.string().describe('e.g. "Languages", "Frameworks". Use "Skills" if uncategorised.'),
       skills: strList,
+      dialogue: dialogueSchema,
     }),
   ),
   awards: z.array(

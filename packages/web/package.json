@@ -1,0 +1,16 @@
+{
+  "name": "@game-cv/web",
+  "version": "0.1.0",
+  "description": "Landing page + upload server: resume in, playable world out.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@game-cv/parser": "*",
+    "@game-cv/schema": "*",
+    "@game-cv/worldgen": "*"
+  }
+}

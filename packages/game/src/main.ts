@@ -46,6 +46,7 @@ async function boot(): Promise<void> {
     overflow: hidden;
   `;
   app.appendChild(gameContainer);
+  addFullscreenButton(gameContainer);
 
   const layer = createUiLayer(gameContainer);
   addVignette(layer);
@@ -74,6 +75,55 @@ async function boot(): Promise<void> {
     },
     scene: new MainScene(world, dialogueBox, hud),
   });
+}
+
+/**
+ * A fullscreen toggle in the corner of the game (also on the F key). The container itself goes
+ * fullscreen so the DOM UI layer comes along; a style rule keeps it 16:9 inside the screen so
+ * Phaser's FIT scaling and the UI layer stay aligned (the rest of the screen is the backdrop).
+ */
+function addFullscreenButton(container: HTMLElement): void {
+  container.id = container.id || "game-cv";
+  const style = document.createElement("style");
+  style.textContent = `
+    #${container.id}:fullscreen {
+      width: min(100vw, calc(100vh * ${UI_WIDTH} / ${UI_HEIGHT})) !important;
+      height: auto !important;
+      max-width: none !important;
+      aspect-ratio: ${UI_WIDTH} / ${UI_HEIGHT} !important;
+    }
+    #${container.id}::backdrop { background: #000; }
+    .game-cv-fullscreen {
+      position: absolute; top: 8px; right: 8px; z-index: 50;
+      font: 10px "Press Start 2P", "VT323", monospace;
+      color: #f4d35e; background: rgba(11, 12, 22, 0.85);
+      border: 2px solid #f4d35e; border-radius: 4px; padding: 6px 8px;
+      cursor: pointer; opacity: 0.7; transition: opacity .15s;
+    }
+    .game-cv-fullscreen:hover { opacity: 1; }
+  `;
+  document.head.appendChild(style);
+
+  const button = document.createElement("button");
+  button.className = "game-cv-fullscreen";
+  button.type = "button";
+  const render = () => {
+    const on = document.fullscreenElement === container;
+    button.textContent = on ? "EXIT [F]" : "FULLSCREEN [F]";
+    button.title = on ? "Exit fullscreen" : "Play fullscreen";
+  };
+  const toggle = () => {
+    if (document.fullscreenElement === container) void document.exitFullscreen();
+    else void container.requestFullscreen().catch(() => {});
+    button.blur();
+  };
+  button.addEventListener("click", toggle);
+  window.addEventListener("keydown", (e) => {
+    if ((e.key === "f" || e.key === "F") && !e.metaKey && !e.ctrlKey) toggle();
+  });
+  document.addEventListener("fullscreenchange", render);
+  render();
+  container.appendChild(button);
 }
 
 boot().catch((err) => {

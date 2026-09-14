@@ -22,7 +22,21 @@ Rules:
 - Split "Company — Title — Dates" style headers into their fields. One entry per role; if someone had two titles at one company, that is two experience entries.
 - Skills: preserve the document's own grouping (e.g. "Languages", "Tools"). If ungrouped, one group called "Skills".
 - Standards proposals, papers, patents and preprints are publications. Committee membership, chairing, reviewing and open-source maintainership are volunteering. Conference talks and keynotes are talks, never awards.
-- Anything that fits no section (e.g. "Interests", "References") goes into unclassified with its heading and text.`;
+- Anything that fits no section (e.g. "Interests", "References") goes into unclassified with its heading and text.
+
+This CV becomes a small top-down game: every entry is an NPC, a past version of the person standing in the
+place and time of that entry ("<FirstName> from Google", "<FirstName> at CppCon 2025"). For EVERY entry
+(including each skills group) also write its "dialogue":
+- First person, present tense, as if it is still that time ("I'm working on...", "I'm studying...").
+- Every factual claim (dates, titles, numbers, names, technologies, achievements) must come from the CV. Do
+  not add facts about the person that are not there. Bracketed placeholders like "[title]" are missing data:
+  never say them, talk around them.
+- intro: 2–3 sentences greeting the player and setting the scene. topics: at least 3 and up to 5 distinct
+  questions the player can ask, each answered in 2–3 lines (never a bare restatement of the title); cover different aspects (what the work was, a highlight, the tools,
+  what it was like, how it connects to another entry). farewell: one short line.
+- Personality is welcome: warmth, a little humour, specific texture from the bullet points. Vary rhythm and
+  phrasing between NPCs so they don't all sound alike. Don't repeat the intro's content in the topics.
+- Keep lines short; they are read in a small dialogue box.`;
 
 /**
  * Parse a CV (PDF, HTML, Markdown or plain text) into cv.json.
@@ -34,9 +48,9 @@ export async function parseCv(bytes: Uint8Array, options: ParseOptions = {}): Pr
   // A forced, non-strict tool call. (Strict structured output compiles the schema into a
   // grammar, and this schema is too big for that: the API rejects it as "compiled grammar too large".)
   // We validate the result with zod ourselves instead.
-  const response = await client.messages.create({
+  const response = await client.messages.stream({
     model: MODEL,
-    max_tokens: 16000,
+    max_tokens: 32000,
     system: SYSTEM,
     thinking: { type: "disabled" }, // forced tool choice is incompatible with thinking
     tools: [emitCvTool],
@@ -47,7 +61,7 @@ export async function parseCv(bytes: Uint8Array, options: ParseOptions = {}): Pr
         content: [content, { type: "text", text: "Extract this CV by calling emit_cv." }],
       },
     ],
-  });
+  }).finalMessage();
 
   if (response.stop_reason === "refusal") {
     throw new Error(`Model refused to parse the document: ${response.stop_details?.explanation ?? "no explanation"}`);
