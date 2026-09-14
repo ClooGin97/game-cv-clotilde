@@ -12,26 +12,7 @@ import {
   directionForVelocity,
   preloadCharacters,
 } from "./characters/index.ts";
-
-// Placeholder colours per tile id, until a real tileset exists.
-// 0 = empty (rendered as nothing).
-const TILE_COLORS: Record<number, number> = {
-  1: 0x6ab150, // grass
-  2: 0x8a5a3b, // dirt path / rail
-  3: 0x3b6ea5, // water / border
-  4: 0x9aa0a6, // pavement
-  5: 0xb08d57, // building floor
-  // 10+ are the generated train stops, one id per theme. See assets/README.md.
-  10: 0xe8d8a0, // beach — education
-  11: 0x7d8f69, // mountain — experience
-  12: 0xa9a4b8, // capital city — projects
-  13: 0x8cc46a, // park — skills
-  14: 0xc2b8a3, // monument — awards
-  15: 0xb8a6c9, // library — publications
-  16: 0xd79b6a, // amphitheatre — talks
-  17: 0x9ec7a8, // village — volunteering
-};
-const DEFAULT_TILE_COLOR = 0x444444;
+import { preloadTiles, renderMap } from "./tiles/renderMap.ts";
 
 const PLAYER_SPEED = 140;
 const TALK_DISTANCE_TILES = 1.5;
@@ -66,27 +47,17 @@ export class MainScene extends Phaser.Scene {
     preloadCharacters(this);
   }
 
+  preload(): void {
+    preloadTiles(this);
+  }
+
   create(): void {
     const { map } = this.world;
     createCharacterAnimations(this);
     const tileSize = map.tileSize;
 
-    // Draw tile layers as coloured rectangles (no tileset image yet).
-    for (const layer of map.layers) {
-      for (let y = 0; y < layer.data.length; y++) {
-        const row = layer.data[y];
-        for (let x = 0; x < row.length; x++) {
-          const id = row[x];
-          if (id === 0) continue;
-          const color = TILE_COLORS[id] ?? DEFAULT_TILE_COLOR;
-          const alpha = layer.name === "ground" ? 1 : 0.6;
-          this.add
-            .rectangle(x * tileSize, y * tileSize, tileSize, tileSize, color, alpha)
-            .setOrigin(0, 0)
-            .setStrokeStyle(1, 0x000000, 0.08);
-        }
-      }
-    }
+    // Tile layers (ground, shorelines, decoration) from the pixel-art tileset.
+    renderMap(this, this.world);
 
     // Area labels are shown by the DOM HUD banner (see update()), not drawn permanently.
 
