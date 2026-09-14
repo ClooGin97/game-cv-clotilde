@@ -11,9 +11,15 @@ const RAIL_WIDTH = 4;
 const RAIL_HEIGHT = 2;
 const MARGIN = 1;
 
+/**
+ * Ids 0-5 already have meanings the engine renders (see TILE_COLORS in
+ * packages/game/src/mainScene.ts), so reuse those rather than redefining them:
+ * 2 is its dirt path and 3 its border. Id 1 is its grass, which would paint the
+ * impassable border as walkable-looking lawn.
+ */
 const TILE = {
   EMPTY: 0,
-  OUTSIDE: 1,
+  OUTSIDE: 3,
   RAIL: 2,
 } as const;
 

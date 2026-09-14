@@ -24,11 +24,14 @@ different outfits reads better than six unrelated characters.
 
 Ids are stable: a theme always gets the same id, whether or not the CV has the other sections.
 
+Ids 0-5 keep the meanings the engine's placeholder palette already gives them, so worldgen reuses
+those and only adds new ids for the per-theme stops.
+
 | Id | Meaning | Walkable |
 |---|---|---|
 | 0 | empty (decoration layer default) | — |
-| 1 | outside the line — the map border | no |
-| 2 | rail, connecting the stops | yes |
+| 2 | rail, connecting the stops (the engine's dirt path) | yes |
+| 3 | outside the line — the map border (the engine's border) | no |
 | 10 | `beach` stop — education | yes |
 | 11 | `mountain` stop — experience | yes |
 | 12 | `capital-city` stop — projects | yes |
@@ -43,12 +46,21 @@ a human label, so the engine can pick a tileset from either the id or the theme 
 `ground` and `decoration`, both the full size of the map. `decoration` is all `0` today — nothing
 is drawn above the ground yet.
 
-## Open with the other roles
+## State of play
 
-- **Engine:** `world.interactables` exists in the schema but nothing emits or renders it, and there
-  are none in `fixtures/sample-world.json`. Awards are NPCs for now. Say if you plan to support it
-  and awards can become a trophy case instead.
-- **Engine:** five stops is a ~63×16 map, so it is a long walk end to end. A camera that follows the
-  player is enough; fast travel between stops is the stretch version.
-- **Art:** the six sprite keys and eight tile ids above are the whole surface. Anything else in a
-  pack is unused.
+- The engine draws NPCs as coloured circles and **ignores `npc.sprite` entirely** today, so the
+  sprite keys above are a contract for the art pack, not something the game reads yet.
+- The engine renders tiles via `TILE_COLORS` in `packages/game/src/mainScene.ts`. Stop ids 10-14
+  were added there so each theme is a distinct colour; swap that table for a real tileset later.
+- `world.interactables` is in the schema but nothing emits it and the engine does not render it.
+  Awards are therefore NPCs. If the engine adds support, awards could become a trophy case.
+- `packages/game/public/world.json` is still the hand-written sample (themes `campus`/`office`,
+  old tile ids). Regenerate it from `generateWorld` to see the real output in the game.
+
+## Sections with no NPC module yet
+
+`publications`, `talks` and `volunteering` are in the CV schema and the parser fills them in, but
+worldgen has no module for them, so those entries never reach the game. On
+`samples/daisy-hollman-cv.json` that silently drops 5 publications, 2 talks and 2 volunteering
+entries — the world comes out as just Beach and Mountain Town. Worth three more modules before
+any demo on a real CV.
