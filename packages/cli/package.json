@@ -1,0 +1,15 @@
+{
+  "name": "@game-cv/cli",
+  "version": "0.1.0",
+  "description": "End-to-end pipeline: resume.pdf -> playable static site",
+  "type": "module",
+  "bin": { "game-cv": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@game-cv/parser": "*",
+    "@game-cv/worldgen": "*",
+    "@game-cv/schema": "*"
+  }
+}

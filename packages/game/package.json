@@ -1,0 +1,10 @@
+{
+  "name": "@game-cv/game",
+  "version": "0.1.0",
+  "description": "Browser 2D top-down game that plays a world.json",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'set up with: npm create vite@latest . -- --template vanilla-ts  (then npm i phaser)' && exit 1"
+  }
+}

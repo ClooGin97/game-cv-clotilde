@@ -1,0 +1,14 @@
+{
+  "name": "@game-cv/parser",
+  "version": "0.1.0",
+  "description": "PDF (or other) CV -> cv.json",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@game-cv/schema": "*"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@game-cv/worldgen",
+  "version": "0.1.0",
+  "description": "cv.json -> world.json (map layout, NPCs, dialogue)",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@game-cv/schema": "*"
+  }
+}

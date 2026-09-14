@@ -1,0 +1,23 @@
+{
+  "name": "game-cv",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Turn a CV into a 2D top-down game you can walk around in.",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "fixtures": "node fixtures/build.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
