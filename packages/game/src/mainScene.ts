@@ -17,10 +17,19 @@ import {
 // 0 = empty (rendered as nothing).
 const TILE_COLORS: Record<number, number> = {
   1: 0x6ab150, // grass
-  2: 0x8a5a3b, // dirt path
+  2: 0x8a5a3b, // dirt path / rail
   3: 0x3b6ea5, // water / border
   4: 0x9aa0a6, // pavement
   5: 0xb08d57, // building floor
+  // 10+ are the generated train stops, one id per theme. See assets/README.md.
+  10: 0xe8d8a0, // beach — education
+  11: 0x7d8f69, // mountain — experience
+  12: 0xa9a4b8, // capital city — projects
+  13: 0x8cc46a, // park — skills
+  14: 0xc2b8a3, // monument — awards
+  15: 0xb8a6c9, // library — publications
+  16: 0xd79b6a, // amphitheatre — talks
+  17: 0x9ec7a8, // village — volunteering
 };
 const DEFAULT_TILE_COLOR = 0x444444;
 

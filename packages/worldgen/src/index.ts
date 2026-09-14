@@ -3,15 +3,41 @@ import { educationModule } from "./modules/education.ts";
 import { experienceModule } from "./modules/experience.ts";
 import { projectsModule } from "./modules/projects.ts";
 import { skillsModule } from "./modules/skills.ts";
+import { awardsModule } from "./modules/awards.ts";
+import { publicationsModule } from "./modules/publications.ts";
+import { talksModule } from "./modules/talks.ts";
+import { volunteeringModule } from "./modules/volunteering.ts";
 import type { ModuleContext, NpcModule } from "./modules/types.ts";
-import { layoutStops, type Stop } from "./layout.ts";
+import { layoutStops, STOP_TILE_BASE, type Stop } from "./layout.ts";
 import { createRandom } from "./random.ts";
 
 export type { ModuleContext, NpcModule } from "./modules/types.ts";
-export { educationModule, experienceModule, projectsModule, skillsModule };
+export {
+  educationModule,
+  experienceModule,
+  projectsModule,
+  skillsModule,
+  awardsModule,
+  publicationsModule,
+  talksModule,
+  volunteeringModule,
+};
 
-/** Register new section modules here. Order = order of stops along the train line. */
-export const modules: NpcModule[] = [educationModule, experienceModule, projectsModule, skillsModule];
+/**
+ * Register new section modules here. Order = order of stops along the train line, and
+ * a module's position sets its ground tile id — so append rather than insert, or the
+ * art pack's id-to-tileset mapping shifts underneath it.
+ */
+export const modules: NpcModule[] = [
+  educationModule,
+  experienceModule,
+  projectsModule,
+  skillsModule,
+  awardsModule,
+  publicationsModule,
+  talksModule,
+  volunteeringModule,
+];
 
 /**
  * Turn a parsed CV into a playable world.
@@ -28,11 +54,12 @@ export function generateWorld(cv: CV): World {
   const ctx: ModuleContext = { cv, firstName, random };
 
   const stops: Stop[] = modules
-    .map((mod) => ({
+    .map((mod, i) => ({
       id: `area-${mod.section}`,
       label: mod.areaLabel,
       theme: mod.theme,
       section: mod.section,
+      tile: STOP_TILE_BASE + i,
       npcs: mod.build(ctx),
     }))
     .filter((stop) => stop.npcs.length > 0);
