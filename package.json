@@ -12,7 +12,9 @@
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "fixtures": "node fixtures/build.ts",
-    "parse": "node packages/parser/src/cli.ts"
+    "parse": "node packages/parser/src/cli.ts",
+    "world": "node packages/worldgen/src/cli.ts",
+    "game": "npm run dev --workspace @game-cv/game"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
