@@ -65,6 +65,7 @@ npm run fixtures      # regenerates fixtures/*.json from fixtures/*.ts
 npm run parse -- resume.pdf cv.json                   # needs ANTHROPIC_API_KEY in .env
 npm run world -- cv.json packages/game/public/my.json # cv.json -> world.json
 npm run game                                          # then open http://localhost:5173/?world=/my.json
+npm run web                                           # the whole thing: upload page + API on http://localhost:8787
 ```
 
 Node 20+ (we use Node's built-in TypeScript type-stripping for scripts, so no build step for the
