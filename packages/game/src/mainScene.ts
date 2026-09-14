@@ -3,6 +3,15 @@ import type { World, NPC } from "@game-cv/schema";
 import { DialogueBox } from "./dialogueBox.ts";
 import type { Hud } from "./ui/hud.ts";
 import { PIXEL_FONT } from "./ui/layer.ts";
+import {
+  Character,
+  CHARACTER_LABEL_DEPTH,
+  createCharacterAnimations,
+  createNpc,
+  createPlayer,
+  directionForVelocity,
+  preloadCharacters,
+} from "./characters/index.ts";
 
 // Placeholder colours per tile id, until a real tileset exists.
 // 0 = empty (rendered as nothing).
@@ -25,13 +34,14 @@ export class MainScene extends Phaser.Scene {
   private dialogueBox!: DialogueBox;
   private hud!: Hud;
 
-  private player!: Phaser.GameObjects.Arc & { body: Phaser.Physics.Arcade.Body };
+  private player!: Character;
   private playerLabel!: Phaser.GameObjects.Text;
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
   private wasd!: { up: Phaser.Input.Keyboard.Key; down: Phaser.Input.Keyboard.Key; left: Phaser.Input.Keyboard.Key; right: Phaser.Input.Keyboard.Key };
   private collisionGroup!: Phaser.Physics.Arcade.StaticGroup;
 
-  private npcSprites: { npc: NPC; sprite: Phaser.GameObjects.Arc; hintText: Phaser.GameObjects.Text }[] = [];
+  private npcSprites: { npc: NPC; sprite: Character; hintText: Phaser.GameObjects.Text }[] = [];
+  private npcGroup!: Phaser.Physics.Arcade.StaticGroup;
   private promptText!: Phaser.GameObjects.Text;
   private currentAreaId: string | null = null;
   private nearbyNpc: NPC | null = null;
@@ -43,8 +53,13 @@ export class MainScene extends Phaser.Scene {
     this.hud = hud;
   }
 
+  preload(): void {
+    preloadCharacters(this);
+  }
+
   create(): void {
     const { map } = this.world;
+    createCharacterAnimations(this);
     const tileSize = map.tileSize;
 
     // Draw tile layers as coloured rectangles (no tileset image yet).
@@ -87,43 +102,40 @@ export class MainScene extends Phaser.Scene {
     // Player.
     const spawnX = this.world.player.spawn.x * tileSize + tileSize / 2;
     const spawnY = this.world.player.spawn.y * tileSize + tileSize / 2;
-    this.player = this.add.circle(spawnX, spawnY, tileSize * 0.35, 0xf4d35e) as Phaser.GameObjects.Arc & {
-      body: Phaser.Physics.Arcade.Body;
-    };
-    this.physics.add.existing(this.player);
-    this.player.body.setCircle(tileSize * 0.35);
-    this.player.body.setCollideWorldBounds(true);
+    this.player = createPlayer(this, spawnX, spawnY, this.world.player.sprite);
     this.playerLabel = this.add
       .text(spawnX, spawnY - tileSize * 0.7, "you", {
         fontFamily: "system-ui, sans-serif",
         fontSize: "11px",
         color: "#ffffff",
+        stroke: "#000000",
+        strokeThickness: 3,
       })
-      .setOrigin(0.5, 1);
+      .setOrigin(0.5, 1)
+      .setDepth(CHARACTER_LABEL_DEPTH);
 
     this.physics.add.collider(this.player, this.collisionGroup);
 
-    // NPCs.
+    // NPCs: animated sprites with static bodies so the player can't walk through them.
+    this.npcGroup = this.physics.add.staticGroup();
     for (const npc of this.world.npcs) {
       const npcX = npc.position.x * tileSize + tileSize / 2;
       const npcY = npc.position.y * tileSize + tileSize / 2;
-      const sprite = this.add.circle(npcX, npcY, tileSize * 0.35, 0xd9534f);
-      this.add.text(npcX, npcY, npc.name.slice(0, 1), {
-        fontFamily: "system-ui, sans-serif",
-        fontSize: "14px",
-        color: "#ffffff",
-      }).setOrigin(0.5, 0.5);
+      const sprite = createNpc(this, npc, npcX, npcY);
+      this.npcGroup.add(sprite);
       const hintText = this.add
-        .text(npcX, npcY - tileSize * 0.9, npc.hint ?? "", {
+        .text(npcX, npcY - tileSize * 0.7, npc.hint ?? "", {
           fontFamily: "system-ui, sans-serif",
           fontSize: "11px",
           color: "#ffffff",
           backgroundColor: "#00000099",
           padding: { x: 4, y: 2 },
         })
-        .setOrigin(0.5, 1);
+        .setOrigin(0.5, 1)
+        .setDepth(CHARACTER_LABEL_DEPTH);
       this.npcSprites.push({ npc, sprite, hintText });
     }
+    this.physics.add.collider(this.player, this.npcGroup);
 
     // "Press SPACE to talk" prompt: world-space text in the pixel font (rendered at
     // 8px and scaled up by the camera zoom so it stays crisp and chunky).
@@ -171,9 +183,10 @@ export class MainScene extends Phaser.Scene {
   }
 
   update(): void {
-    const body = this.player.body;
+    const body = this.player.body as Phaser.Physics.Arcade.Body;
     if (this.dialogueBox.isOpen) {
       body.setVelocity(0, 0);
+      this.player.idle();
       this.promptText.setVisible(false);
       this.playerLabel.setPosition(this.player.x, this.player.y - this.world.map.tileSize * 0.7);
       return;
@@ -188,17 +201,23 @@ export class MainScene extends Phaser.Scene {
 
     const len = Math.hypot(vx, vy) || 1;
     body.setVelocity((vx / len) * PLAYER_SPEED, (vy / len) * PLAYER_SPEED);
+    const direction = directionForVelocity(vx, vy);
+    if (direction) {
+      this.player.walk(direction);
+    } else {
+      this.player.idle();
+    }
     this.playerLabel.setPosition(this.player.x, this.player.y - this.world.map.tileSize * 0.7);
 
     // Find nearest NPC within talk distance.
     const tileSize = this.world.map.tileSize;
     let nearest: NPC | null = null;
     let nearestDist = Infinity;
-    for (const { npc, hintText } of this.npcSprites) {
+    for (const { npc, sprite, hintText } of this.npcSprites) {
       const npcX = npc.position.x * tileSize + tileSize / 2;
       const npcY = npc.position.y * tileSize + tileSize / 2;
       const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, npcX, npcY);
-      hintText.setVisible(dist < tileSize * 4);
+      hintText.setPosition(sprite.x, sprite.y - tileSize * 0.7).setVisible(dist < tileSize * 4);
       if (dist < tileSize * TALK_DISTANCE_TILES && dist < nearestDist) {
         nearest = npc;
         nearestDist = dist;
