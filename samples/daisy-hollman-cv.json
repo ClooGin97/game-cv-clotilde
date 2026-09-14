@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "name": "Daisy Hollman",
+    "headline": "Developer tools",
+    "contact": {
+      "website": "https://daisydoes.art",
+      "github": "https://github.com/dhollman",
+      "linkedin": "https://www.linkedin.com/in/daisy-sophia-hollman-40a64225"
+    },
+    "sourceFile": "daisy-hollman-cv.html",
+    "parsedAt": "2026-09-14T17:47:27.358Z",
+    "parser": "sonnet-structured@0.1.0/claude-sonnet-5"
+  },
+  "education": [
+    {
+      "id": "education-1",
+      "endDate": "2013",
+      "highlights": [
+        "Thesis: Correlated electrons in chemical systems: theory and practice",
+        "Advisor: Henry F. Schaefer III, Center for Computational Quantum Chemistry"
+      ],
+      "institution": "University of Georgia",
+      "degree": "PhD"
+    }
+  ],
+  "experience": [
+    {
+      "id": "experience-1",
+      "endDate": null,
+      "organization": "Anthropic",
+      "title": "Developer tools"
+    },
+    {
+      "id": "experience-2",
+      "startDate": "2015",
+      "highlights": [
+        "Kokkos, DARMA asynchronous many-task runtime, mdspan, C++ standards committee work."
+      ],
+      "organization": "Sandia National Laboratories",
+      "technologies": [
+        "Kokkos",
+        "DARMA",
+        "mdspan",
+        "C++"
+      ]
+    }
+  ],
+  "projects": [],
+  "skills": [],
+  "publications": [
+    {
+      "id": "publications-1",
+      "title": "P0009: MDSPAN [C++23]",
+      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "url": "https://wg21.link/p0009"
+    },
+    {
+      "id": "publications-2",
+      "title": "P0443: A Unified Executors Proposal for C++",
+      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "url": "https://wg21.link/p0443"
+    },
+    {
+      "id": "publications-3",
+      "title": "P1673: A free function linear algebra interface based on the BLAS [C++26]",
+      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "url": "https://wg21.link/p1673"
+    },
+    {
+      "id": "publications-4",
+      "title": "P2530: Hazard Pointers for C++26 [C++26]",
+      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "url": "https://wg21.link/p2530"
+    },
+    {
+      "id": "publications-5",
+      "title": "P2545: Read-Copy Update (RCU) [C++26]",
+      "venue": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "url": "https://wg21.link/p2545"
+    }
+  ],
+  "talks": [
+    {
+      "id": "talks-1",
+      "startDate": "2025",
+      "endDate": "2025",
+      "title": "Crafting the Code You Don't Write: Sculpting Software in an AI World",
+      "event": "CppCon 2025",
+      "kind": "keynote"
+    },
+    {
+      "id": "talks-2",
+      "startDate": "2023",
+      "endDate": "2023",
+      "title": "Expressing Implementation Sameness and Similarity in Modern C++",
+      "event": "CppCon 2023",
+      "kind": "talk"
+    }
+  ],
+  "volunteering": [
+    {
+      "id": "volunteering-1",
+      "organization": "ISO/IEC JTC1/SC22/WG21 (C++ Standards Committee)",
+      "role": "Member [years, subgroups]"
+    },
+    {
+      "id": "volunteering-2",
+      "organization": "P3HPC",
+      "role": "Workshop Chair"
+    }
+  ],
+  "unclassified": [
+    {
+      "heading": "Publications",
+      "text": "Google Scholar (https://scholar.google.com/citations?user=NCfA-poAAAAJ) and selected list (/publications)"
+    },
+    {
+      "heading": "Other links",
+      "text": "twitter: https://twitter.com/The_Whole_Daisy; scholar: https://scholar.google.com/citations?user=NCfA-poAAAAJ"
+    },
+    {
+      "heading": "Note",
+      "text": "Position between Sandia and Anthropic unclear per source document annotation."
+    }
+  ]
+}

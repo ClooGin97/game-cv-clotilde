@@ -12,7 +12,7 @@
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "fixtures": "node fixtures/build.ts",
-    "parse": "node --env-file-if-missing=.env packages/parser/src/cli.ts"
+    "parse": "node packages/parser/src/cli.ts"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

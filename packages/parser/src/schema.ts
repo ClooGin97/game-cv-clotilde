@@ -38,7 +38,7 @@ export const RawCvSchema = z.object({
   education: z.array(
     z.object({
       ...baseEntry,
-      institution: z.string(),
+      institution: str,
       degree: str.describe('e.g. "B.S.", "Ph.D."'),
       field: str.describe('e.g. "Computer Science"'),
       gpa: str.describe('Raw string as written, e.g. "3.9/4.0".'),
@@ -49,8 +49,8 @@ export const RawCvSchema = z.object({
   experience: z.array(
     z.object({
       ...baseEntry,
-      organization: z.string(),
-      title: z.string(),
+      organization: str,
+      title: str,
       employmentType: str.describe('e.g. "full-time", "internship", "contract".'),
       technologies: strList,
     }),
@@ -58,7 +58,7 @@ export const RawCvSchema = z.object({
   projects: z.array(
     z.object({
       ...baseEntry,
-      name: z.string(),
+      name: str,
       description: str,
       url: str,
       role: str,
@@ -88,6 +88,15 @@ export const RawCvSchema = z.object({
       url: str,
     }),
   ),
+  talks: z.array(
+    z.object({
+      ...baseEntry,
+      title: z.string(),
+      event: str.describe('Conference or venue, e.g. "CppCon 2025".'),
+      kind: str.describe('e.g. "keynote", "talk", "workshop", "podcast".'),
+      url: str,
+    }),
+  ).describe("Conference talks, keynotes, invited lectures. These are NOT awards."),
   volunteering: z.array(
     z.object({
       ...baseEntry,
