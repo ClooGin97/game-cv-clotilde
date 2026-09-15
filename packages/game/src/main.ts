@@ -36,9 +36,12 @@ async function loadWorld(): Promise<World> {
 
 async function boot(): Promise<void> {
   const app = document.getElementById("app")!;
+  const hostProvidedWorld = Boolean(window.GAME_CV_WORLD);
   const world = await loadWorld();
 
-  document.title = world.title;
+  // A host page embedding the game owns its own title; only name the tab when the game is
+  // the whole page.
+  if (!hostProvidedWorld) document.title = world.title;
 
   // The game container keeps a fixed 16:9 shape and fills whatever width the host
   // page gives it (a full iframe, or a div on a personal site). Phaser fits the
